@@ -1,0 +1,10 @@
+{
+  "filename": "eia930_2026_H2.csv",
+  "provider": "EIA",
+  "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jul_Dec.csv",
+  "retrieved_utc": "2026-11-08T02:48:11.624334+00:00",
+  "http_status": 200,
+  "last_modified": "Sat, 07 Nov 2026 15:41:55 GMT",
+  "bytes": 33963167,
+  "sha256": "c0d96df1aeaf1d476c9ca22a242516bea732d6a0eed1b34baca15dba9a434c89"
+}

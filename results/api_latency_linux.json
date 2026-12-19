@@ -1,0 +1,49 @@
+{
+  "date_utc": "2026-12-16T07:25:41Z",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+    "python": "3.11.18",
+    "logical_cpus": 4
+  },
+  "served_by": "uvicorn texasgrid.app:app on 127.0.0.1, one worker, from a copy of the repository",
+  "first_call_ms": {
+    "/api/nodes": 1489.3,
+    "/api/live": 227.4
+  },
+  "read_api_protocol": {
+    "description": "tools/final_checks.py protocol (40 requests, 4 threads, round robin over /api/overview, /api/series?year=2026, /api/network?year=2026, /api/live), repeated 5 times",
+    "requests": 200,
+    "errors": 0,
+    "median_ms": 124.6,
+    "p95_ms": 625.9,
+    "run_medians_ms": [
+      121.7,
+      125.1,
+      133.8,
+      109.2,
+      132.0
+    ],
+    "path_medians_ms": {
+      "/api/overview": 66.5,
+      "/api/series?year=2026": 133.8,
+      "/api/network?year=2026": 17.9,
+      "/api/live": 549.3
+    }
+  },
+  "sequential_median_ms": {
+    "/api/overview": 15.9,
+    "/api/series?year=2026": 105.4,
+    "/api/network?year=2026": 7.8,
+    "/api/live": 107.4,
+    "/api/nodes": 82.4,
+    "/api/nodes/interval?timestamp=2026-11-13T20:45:00Z": 28.1,
+    "/api/nodes/interval?timestamp=2026-11-12T04:15:00Z": 28.5,
+    "/api/replay?date=2026-08-28": 323.2,
+    "/api/replay/days": 22.2,
+    "/api/health": 118.9
+  },
+  "notes": [
+    "first_call_ms is measured right after the server answers GET /, which does not read the archive.",
+    "All timings are wall-clock milliseconds measured by the client on the same machine."
+  ]
+}

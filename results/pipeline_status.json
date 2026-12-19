@@ -1,0 +1,6 @@
+{
+  "status": "complete",
+  "snapshot": "2026-11-07",
+  "data_cutoff": "2026-10-31",
+  "verification": "Primary pipeline and isolated numerical reproduction completed"
+}

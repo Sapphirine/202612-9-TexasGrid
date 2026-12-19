@@ -1,0 +1,24 @@
+{
+  "selected": "ERCOT price and storage analysis",
+  "ercot_history": {
+    "status": 200,
+    "document_list_bytes": 7813,
+    "downloaded_seasons": [
+      2023,
+      2024,
+      2025,
+      2026
+    ]
+  },
+  "eia_and_weather": "All 17 bulk sources in source_manifest.json downloaded and checksummed",
+  "sec_comparison": {
+    "url": "https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip",
+    "status": 200,
+    "bytes": 8660776
+  },
+  "public_comments_comparison": {
+    "url": "https://mirrulations.s3.amazonaws.com/?list-type=2&prefix=raw-data/CFPB/&max-keys=2",
+    "status": 200,
+    "test": "Anonymous bucket listing returned 2 keys"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "filename": "eia860m_september_2025.xlsx",
+  "provider": "EIA",
+  "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/september_generator2025.xlsx",
+  "retrieved_utc": "2026-11-08T02:48:11.119777+00:00",
+  "http_status": 200,
+  "last_modified": "Fri, 24 Oct 2025 15:41:56 GMT",
+  "bytes": 12885889,
+  "sha256": "069de3bee5de7c560297a814a3e90beeb6b5e10642c5c83bf4a49c4ef74da08b"
+}

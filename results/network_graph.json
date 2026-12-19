@@ -1,0 +1,4530 @@
+{
+  "2023": {
+    "nodes": [
+      {
+        "id": "HB_BUSAVG",
+        "received": 93.04512139791471,
+        "transmitted": 96.3767048127195
+      },
+      {
+        "id": "HB_HOUSTON",
+        "received": 92.94774256835613,
+        "transmitted": 94.26320472295778
+      },
+      {
+        "id": "HB_HUBAVG",
+        "received": 93.05529118691074,
+        "transmitted": 96.39946865481421
+      },
+      {
+        "id": "HB_NORTH",
+        "received": 92.95037172838664,
+        "transmitted": 95.13552566379084
+      },
+      {
+        "id": "HB_PAN",
+        "received": 92.71378563548053,
+        "transmitted": 92.00252653631115
+      },
+      {
+        "id": "HB_SOUTH",
+        "received": 92.95612193936698,
+        "transmitted": 94.92146389377075
+      },
+      {
+        "id": "HB_WEST",
+        "received": 92.89983202195545,
+        "transmitted": 94.17287525127612
+      },
+      {
+        "id": "LZ_AEN",
+        "received": 92.38692762836223,
+        "transmitted": 85.74729154141504
+      },
+      {
+        "id": "LZ_CPS",
+        "received": 92.94130205173627,
+        "transmitted": 94.87005434987921
+      },
+      {
+        "id": "LZ_HOUSTON",
+        "received": 92.90915801442306,
+        "transmitted": 93.6238155366511
+      },
+      {
+        "id": "LZ_LCRA",
+        "received": 92.47809349307889,
+        "transmitted": 87.9135597932125
+      },
+      {
+        "id": "LZ_NORTH",
+        "received": 92.94369003397385,
+        "transmitted": 94.91671451476475
+      },
+      {
+        "id": "LZ_RAYBN",
+        "received": 92.90925021925655,
+        "transmitted": 94.22485580167324
+      },
+      {
+        "id": "LZ_SOUTH",
+        "received": 92.69176458523506,
+        "transmitted": 89.84893621310813
+      },
+      {
+        "id": "LZ_WEST",
+        "received": 92.48401480671201,
+        "transmitted": 87.8954700248048
+      }
+    ],
+    "edges": [
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 6.830223588820291
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_BUSAVG",
+        "weight": 6.935259400428709
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 6.918726292524112
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_BUSAVG",
+        "weight": 6.678291866960005
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 6.778598577170994
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 6.750188611175349
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_BUSAVG",
+        "weight": 6.034020054285204
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_BUSAVG",
+        "weight": 6.749238978351274
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 6.785033857401681
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_BUSAVG",
+        "weight": 6.173693990936969
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 6.892595615733136
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_BUSAVG",
+        "weight": 6.8569726338165475
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 6.3643857637908505
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 6.297892166519602
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HOUSTON",
+        "weight": 6.964510913524275
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_HOUSTON",
+        "weight": 6.977750115189198
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.882634359727971
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HOUSTON",
+        "weight": 6.635869589197093
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.715913335387647
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 6.704926221353791
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HOUSTON",
+        "weight": 6.001336292967155
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HOUSTON",
+        "weight": 6.674076265921528
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HOUSTON",
+        "weight": 7.023419583284943
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HOUSTON",
+        "weight": 6.0977859354120785
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.862098721611148
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HOUSTON",
+        "weight": 6.816492119794222
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.336492885849535
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 6.254436229135535
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HUBAVG",
+        "weight": 6.934770043442786
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 6.843423401571705
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 6.851297389836036
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HUBAVG",
+        "weight": 6.626357987237028
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 6.792476718522303
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 6.807788641228976
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HUBAVG",
+        "weight": 6.0516762373860855
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HUBAVG",
+        "weight": 6.7651870649463985
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 6.800920124312697
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HUBAVG",
+        "weight": 6.179883716621838
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 6.827027620064712
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HUBAVG",
+        "weight": 6.780453571455287
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 6.387193827204976
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 6.406834843079927
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_NORTH",
+        "weight": 6.996037156530285
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 6.824510339124881
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_NORTH",
+        "weight": 6.927968005573063
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_NORTH",
+        "weight": 6.7835668966569544
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 6.713181568625683
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_NORTH",
+        "weight": 6.688450885395855
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_NORTH",
+        "weight": 5.9691290665349515
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_NORTH",
+        "weight": 6.692551277651258
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 6.774014377049229
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_NORTH",
+        "weight": 6.1292074391831015
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_NORTH",
+        "weight": 7.020681894432447
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_NORTH",
+        "weight": 7.002333953861116
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 6.271615864522981
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_NORTH",
+        "weight": 6.15712300324484
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_PAN",
+        "weight": 6.951972968188716
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 6.7752057696202534
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_PAN",
+        "weight": 6.898744405087825
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_PAN",
+        "weight": 6.982212841298143
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_PAN",
+        "weight": 6.725341391518596
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_PAN",
+        "weight": 6.712301096115435
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_PAN",
+        "weight": 5.948482384255025
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_PAN",
+        "weight": 6.701054215612556
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 6.717709011314943
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_PAN",
+        "weight": 6.11251652235423
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_PAN",
+        "weight": 6.964939017020844
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_PAN",
+        "weight": 6.913723802484162
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_PAN",
+        "weight": 6.245993637388463
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_PAN",
+        "weight": 6.063588573221343
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_SOUTH",
+        "weight": 6.870298742588924
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 6.675673820593878
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_SOUTH",
+        "weight": 6.88617297202321
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 6.727633382756
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_SOUTH",
+        "weight": 6.5469940592798705
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_SOUTH",
+        "weight": 6.726992883627749
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_SOUTH",
+        "weight": 6.209641700318882
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_SOUTH",
+        "weight": 6.956376837707213
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 6.6359972933206555
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_SOUTH",
+        "weight": 6.350917019723725
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 6.703315636218986
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_SOUTH",
+        "weight": 6.649222058782485
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_SOUTH",
+        "weight": 6.681823604648514
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_SOUTH",
+        "weight": 6.335061927776893
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_WEST",
+        "weight": 6.89058512061387
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 6.715272085721258
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_WEST",
+        "weight": 6.949881112545706
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_WEST",
+        "weight": 6.753781968994089
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_WEST",
+        "weight": 6.582792029299214
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_WEST",
+        "weight": 6.769301283447309
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_WEST",
+        "weight": 6.0324238225738185
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_WEST",
+        "weight": 6.796020606249618
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 6.664698429680056
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_WEST",
+        "weight": 6.17972448860646
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_WEST",
+        "weight": 6.731464232396098
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_WEST",
+        "weight": 6.661183156763956
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_WEST",
+        "weight": 6.323190419895865
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_WEST",
+        "weight": 6.849513265168144
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_AEN",
+        "weight": 6.688587286843922
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 6.516605392369628
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_AEN",
+        "weight": 6.7075144258739146
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_AEN",
+        "weight": 6.546249194926279
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_AEN",
+        "weight": 6.3458300077325935
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 6.789457892093916
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_AEN",
+        "weight": 6.554241669297722
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_AEN",
+        "weight": 6.900678941933365
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 6.471555633380912
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_AEN",
+        "weight": 6.974407517938612
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_AEN",
+        "weight": 6.534571659885875
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_AEN",
+        "weight": 6.488486229670263
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 6.687886509072818
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_AEN",
+        "weight": 6.180855267342408
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_CPS",
+        "weight": 6.846281564969586
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 6.63620489778186
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_CPS",
+        "weight": 6.862582706137607
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_CPS",
+        "weight": 6.7160280651095094
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_CPS",
+        "weight": 6.5354934435356515
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 6.959398221376217
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_CPS",
+        "weight": 6.75824454175796
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_CPS",
+        "weight": 6.300359845262118
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 6.594795335600232
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_CPS",
+        "weight": 6.4869457273616575
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_CPS",
+        "weight": 6.6953753354471495
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_CPS",
+        "weight": 6.638960331844782
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 6.5245421076799754
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_CPS",
+        "weight": 6.38608992787197
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 6.959668770032176
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_HOUSTON",
+        "weight": 7.06523441633989
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 6.975663049090591
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.872538179061831
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_HOUSTON",
+        "weight": 6.618430654045934
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.715715848955504
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 6.69377846085312
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_HOUSTON",
+        "weight": 5.994505544193946
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_HOUSTON",
+        "weight": 6.672166419707548
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_HOUSTON",
+        "weight": 6.093567821239446
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.8519599253736265
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_HOUSTON",
+        "weight": 6.8070085115489745
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.339292204409965
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 6.2496282095705
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_LCRA",
+        "weight": 6.696671370857729
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.477788077151459
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_LCRA",
+        "weight": 6.701637433254529
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 6.580911010789084
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_LCRA",
+        "weight": 6.382697225055312
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 6.792110001947094
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_LCRA",
+        "weight": 6.573236146152967
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_LCRA",
+        "weight": 6.803238107476773
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_LCRA",
+        "weight": 6.939520201931682
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.433969882435796
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 6.571178295619795
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_LCRA",
+        "weight": 6.520609854636759
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 6.796744496555855
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_LCRA",
+        "weight": 6.2077813892140785
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_NORTH",
+        "weight": 6.984134225760568
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 6.818166994007324
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_NORTH",
+        "weight": 6.917491121591465
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_NORTH",
+        "weight": 7.0358249625072755
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_NORTH",
+        "weight": 6.781140149140545
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 6.702057518839065
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_NORTH",
+        "weight": 6.679240456141601
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_NORTH",
+        "weight": 5.9723660847182
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_NORTH",
+        "weight": 6.686091079584839
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 6.7674267971893505
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_NORTH",
+        "weight": 6.134974680434826
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_NORTH",
+        "weight": 7.037784670947921
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 6.272924975104882
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_NORTH",
+        "weight": 6.1540663180059845
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_RAYBN",
+        "weight": 6.993079813186885
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 6.816721565634857
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_RAYBN",
+        "weight": 6.914848994169666
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 7.062484040662707
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_RAYBN",
+        "weight": 6.774914955488742
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 6.692334393752139
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 6.651503916008131
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_RAYBN",
+        "weight": 5.967227936012914
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_RAYBN",
+        "weight": 6.6735502218026195
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 6.766722712173577
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_RAYBN",
+        "weight": 6.1263286267548285
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 7.0829700058364145
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 6.268104756657548
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 6.1184582811155215
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_SOUTH",
+        "weight": 6.774257565968529
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 6.616270335330696
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_SOUTH",
+        "weight": 6.799144203777862
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 6.603438395348565
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_SOUTH",
+        "weight": 6.395698777326525
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_SOUTH",
+        "weight": 7.010239073796558
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 6.596920705984628
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_SOUTH",
+        "weight": 6.420549453856664
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_SOUTH",
+        "weight": 6.847829655115878
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 6.579833163643772
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_SOUTH",
+        "weight": 6.6774105676675495
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 6.591974606574046
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_SOUTH",
+        "weight": 6.5440574573057075
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 6.234140623538057
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_WEST",
+        "weight": 6.825849270211229
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 6.6519040388898
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_WEST",
+        "weight": 6.944810710070872
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.601765580249255
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_WEST",
+        "weight": 6.314448895355682
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 6.76533806833773
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_WEST",
+        "weight": 7.275061016182832
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_WEST",
+        "weight": 6.04233501157331
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_WEST",
+        "weight": 6.815712583363437
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 6.607719335863243
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_WEST",
+        "weight": 6.196195738977172
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.586561948550479
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_WEST",
+        "weight": 6.5075674487610575
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 6.348745160325908
+      }
+    ],
+    "total_connectedness_pct": 92.82083115407661
+  },
+  "2024": {
+    "nodes": [
+      {
+        "id": "HB_BUSAVG",
+        "received": 92.37002421417738,
+        "transmitted": 103.57548492875472
+      },
+      {
+        "id": "HB_HOUSTON",
+        "received": 91.94814257520633,
+        "transmitted": 98.94728286381839
+      },
+      {
+        "id": "HB_HUBAVG",
+        "received": 92.41033562122315,
+        "transmitted": 104.23750498556761
+      },
+      {
+        "id": "HB_NORTH",
+        "received": 92.08529259579892,
+        "transmitted": 99.81100453784337
+      },
+      {
+        "id": "HB_PAN",
+        "received": 91.14775029092372,
+        "transmitted": 84.59148034976702
+      },
+      {
+        "id": "HB_SOUTH",
+        "received": 92.22763393354789,
+        "transmitted": 96.78122327459974
+      },
+      {
+        "id": "HB_WEST",
+        "received": 91.71582668368615,
+        "transmitted": 95.25832600620274
+      },
+      {
+        "id": "LZ_AEN",
+        "received": 91.67278529936745,
+        "transmitted": 79.40831904823429
+      },
+      {
+        "id": "LZ_CPS",
+        "received": 92.21516531834214,
+        "transmitted": 95.38631065085978
+      },
+      {
+        "id": "LZ_HOUSTON",
+        "received": 91.95366377257112,
+        "transmitted": 98.47700051204798
+      },
+      {
+        "id": "LZ_LCRA",
+        "received": 91.30015139802504,
+        "transmitted": 78.34093905957967
+      },
+      {
+        "id": "LZ_NORTH",
+        "received": 92.19746459696326,
+        "transmitted": 96.76599381053464
+      },
+      {
+        "id": "LZ_RAYBN",
+        "received": 92.00951182695691,
+        "transmitted": 94.13911986599994
+      },
+      {
+        "id": "LZ_SOUTH",
+        "received": 91.20616636095231,
+        "transmitted": 77.85734263231885
+      },
+      {
+        "id": "LZ_WEST",
+        "received": 89.73998928297678,
+        "transmitted": 72.62257124458988
+      }
+    ],
+    "edges": [
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 7.374485695323455
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_BUSAVG",
+        "weight": 7.5881735697537795
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 7.5276028130034245
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_BUSAVG",
+        "weight": 6.208997279412931
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 6.931406544244845
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 6.832981554576666
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_BUSAVG",
+        "weight": 5.483157094714743
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_BUSAVG",
+        "weight": 6.680430074335394
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 7.317843545680229
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_BUSAVG",
+        "weight": 5.348314822644279
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 7.243162299524848
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_BUSAVG",
+        "weight": 7.1609093396196695
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 5.508729831362854
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 5.163829749980252
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HOUSTON",
+        "weight": 7.657415025444736
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_HOUSTON",
+        "weight": 7.580151900449956
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 7.578791615710507
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HOUSTON",
+        "weight": 5.960246492502313
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.9767823815929875
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 6.409912762437639
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HOUSTON",
+        "weight": 5.4183177562499
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HOUSTON",
+        "weight": 6.70357044222677
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HOUSTON",
+        "weight": 7.970321303078162
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HOUSTON",
+        "weight": 5.188672195527592
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 7.081561562845605
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HOUSTON",
+        "weight": 7.182019983917057
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 5.3742843708753405
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 4.86609478234778
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HUBAVG",
+        "weight": 7.5539333301018
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 7.26899502356929
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 7.336134382642563
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HUBAVG",
+        "weight": 6.229411576155163
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 7.00382686555522
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 7.023437407312791
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HUBAVG",
+        "weight": 5.556643482632904
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HUBAVG",
+        "weight": 6.747578875921784
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 7.221150989986638
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HUBAVG",
+        "weight": 5.435507647990541
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 7.074435667195377
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HUBAVG",
+        "weight": 6.91891708058744
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 5.63286832995709
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 5.407494961614563
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_NORTH",
+        "weight": 7.761084369173838
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 7.516789471095536
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_NORTH",
+        "weight": 7.594974188980822
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_NORTH",
+        "weight": 6.311167076568519
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 6.620124677726171
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_NORTH",
+        "weight": 6.723803110095633
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_NORTH",
+        "weight": 5.253236632545131
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_NORTH",
+        "weight": 6.518076701713624
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 7.44052460901986
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_NORTH",
+        "weight": 5.14863803133208
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_NORTH",
+        "weight": 7.608226608791274
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_NORTH",
+        "weight": 7.62036503115967
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 5.058337852864975
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_NORTH",
+        "weight": 4.909944234731786
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_PAN",
+        "weight": 7.407745013718814
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 6.850808400384096
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_PAN",
+        "weight": 7.458198103328546
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_PAN",
+        "weight": 7.308453714525168
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_PAN",
+        "weight": 6.491871430573286
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_PAN",
+        "weight": 7.437584065460879
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_PAN",
+        "weight": 5.432057808156024
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_PAN",
+        "weight": 6.418220544555833
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 6.8110766341502575
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_PAN",
+        "weight": 5.311910324654267
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_PAN",
+        "weight": 7.182795503455824
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_PAN",
+        "weight": 6.80968851934386
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_PAN",
+        "weight": 5.231698878132744
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_PAN",
+        "weight": 4.995641350484129
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_SOUTH",
+        "weight": 7.388191266784993
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 7.185581253146037
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_SOUTH",
+        "weight": 7.501088656148666
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 6.850430356754273
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_SOUTH",
+        "weight": 5.789238340369551
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_SOUTH",
+        "weight": 6.521770010436977
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_SOUTH",
+        "weight": 6.074681669173039
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_SOUTH",
+        "weight": 7.088753667114596
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 7.167615037447995
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_SOUTH",
+        "weight": 5.808404709913438
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 6.57262527558056
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_SOUTH",
+        "weight": 6.411635692881269
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_SOUTH",
+        "weight": 6.688436267253219
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_SOUTH",
+        "weight": 5.179181730543281
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_WEST",
+        "weight": 7.376438135144903
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 6.662866154527721
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_WEST",
+        "weight": 7.610632057356878
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_WEST",
+        "weight": 7.0531051596995935
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_WEST",
+        "weight": 6.764600953542571
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_WEST",
+        "weight": 6.597652040598838
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_WEST",
+        "weight": 5.425354715709621
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_WEST",
+        "weight": 6.718126520572911
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 6.630848795594107
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_WEST",
+        "weight": 5.532647505125104
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_WEST",
+        "weight": 6.970984338180797
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_WEST",
+        "weight": 6.512768693131206
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_WEST",
+        "weight": 5.258241940336297
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_WEST",
+        "weight": 6.601559674165612
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_AEN",
+        "weight": 7.011809172468821
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 6.696986453080098
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_AEN",
+        "weight": 7.137024458235437
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_AEN",
+        "weight": 6.529641249993233
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_AEN",
+        "weight": 5.785426524068395
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 7.255525197123343
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_AEN",
+        "weight": 6.4477901913262174
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_AEN",
+        "weight": 7.427896885874544
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 6.645742010360532
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_AEN",
+        "weight": 6.692588436124932
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_AEN",
+        "weight": 6.466731376266052
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_AEN",
+        "weight": 6.21387721996516
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 6.281956322989537
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_AEN",
+        "weight": 5.079789801491175
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_CPS",
+        "weight": 7.244747360172604
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 7.024800896223338
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_CPS",
+        "weight": 7.345132637707939
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_CPS",
+        "weight": 6.875481713172158
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_CPS",
+        "weight": 5.834496813985045
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 7.183473578873537
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_CPS",
+        "weight": 6.751312675960647
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_CPS",
+        "weight": 6.2422501536381425
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 6.99822964794725
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_CPS",
+        "weight": 6.30204057892368
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_CPS",
+        "weight": 6.6707751697284765
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_CPS",
+        "weight": 6.43704138924427
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 5.833814867697907
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_CPS",
+        "weight": 5.471567835067149
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 7.6322019479029795
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_HOUSTON",
+        "weight": 8.012257597355067
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 7.5670669968694275
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 7.531978461202018
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_HOUSTON",
+        "weight": 5.96086513556093
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.99060870038476
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 6.420599944404836
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_HOUSTON",
+        "weight": 5.410265409669241
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_HOUSTON",
+        "weight": 6.709021116835136
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_HOUSTON",
+        "weight": 5.257380147840134
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 7.04114300732746
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_HOUSTON",
+        "weight": 7.126869750230429
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 5.417115400544799
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 4.8762901564439
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_LCRA",
+        "weight": 6.920258650941756
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.4875194306744515
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_LCRA",
+        "weight": 7.0513481695527656
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 6.496030976059222
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_LCRA",
+        "weight": 5.773543252545895
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 7.003548131154223
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_LCRA",
+        "weight": 6.614715290696428
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_LCRA",
+        "weight": 6.744846766075523
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_LCRA",
+        "weight": 7.530489551664302
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.552628233852095
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 6.424447043777101
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_LCRA",
+        "weight": 6.126181206852539
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 6.274377328336492
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_LCRA",
+        "weight": 5.300217365842242
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_NORTH",
+        "weight": 7.688531331197179
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 7.248363028376291
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_NORTH",
+        "weight": 7.5455422247280355
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_NORTH",
+        "weight": 7.822013565233483
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_NORTH",
+        "weight": 6.384134498944523
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 6.560514445525277
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_NORTH",
+        "weight": 6.846418325682281
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_NORTH",
+        "weight": 5.380505760388122
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_NORTH",
+        "weight": 6.549029954870354
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 7.179456976991588
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_NORTH",
+        "weight": 5.2767498957296874
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_NORTH",
+        "weight": 7.655704823761851
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 5.069394948884398
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_NORTH",
+        "weight": 4.991104816650173
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_RAYBN",
+        "weight": 7.775311807637228
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 7.50775874457598
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_RAYBN",
+        "weight": 7.54769796498317
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 8.016861957145794
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_RAYBN",
+        "weight": 6.185270053618951
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 6.532742945230176
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 6.544148142771136
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_RAYBN",
+        "weight": 5.282445584256523
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_RAYBN",
+        "weight": 6.454508501791802
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 7.424218457676108
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_RAYBN",
+        "weight": 5.134718062600352
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 7.8371784306277466
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 4.990352182932727
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 4.776298991109228
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_SOUTH",
+        "weight": 7.130461563549768
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 6.760839027321519
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_SOUTH",
+        "weight": 7.321699925195456
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 6.381072559297148
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_SOUTH",
+        "weight": 5.67467068482446
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_SOUTH",
+        "weight": 8.06452883512527
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 6.327992869863386
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_SOUTH",
+        "weight": 6.304371638153718
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_SOUTH",
+        "weight": 6.995853595584552
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 6.792138669655151
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_SOUTH",
+        "weight": 6.312683204820995
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 6.1746301561491315
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_SOUTH",
+        "weight": 5.961667837293132
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 5.003555794118622
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_WEST",
+        "weight": 7.027355954515301
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 6.349231688165514
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_WEST",
+        "weight": 7.388774132276723
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.503406013404771
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_WEST",
+        "weight": 5.729411667667759
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 6.568617500891795
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_WEST",
+        "weight": 8.355859655177236
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_WEST",
+        "weight": 5.400184576871663
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_WEST",
+        "weight": 6.844754217798177
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 6.32520560060799
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_WEST",
+        "weight": 5.5906834963525895
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.4172973710843735
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_WEST",
+        "weight": 6.001473298012399
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 5.237734110150486
+      }
+    ],
+    "total_connectedness_pct": 91.74666025138124
+  },
+  "2025": {
+    "nodes": [
+      {
+        "id": "HB_BUSAVG",
+        "received": 92.1917624246655,
+        "transmitted": 104.44427547732822
+      },
+      {
+        "id": "HB_HOUSTON",
+        "received": 91.76394248892719,
+        "transmitted": 98.11472916219368
+      },
+      {
+        "id": "HB_HUBAVG",
+        "received": 92.23744411873389,
+        "transmitted": 104.9938645116644
+      },
+      {
+        "id": "HB_NORTH",
+        "received": 91.81831090020096,
+        "transmitted": 99.05378779106466
+      },
+      {
+        "id": "HB_PAN",
+        "received": 90.84418611386084,
+        "transmitted": 85.51562914955099
+      },
+      {
+        "id": "HB_SOUTH",
+        "received": 91.71485378968008,
+        "transmitted": 96.16936226155288
+      },
+      {
+        "id": "HB_WEST",
+        "received": 91.58070367594868,
+        "transmitted": 95.3674236479169
+      },
+      {
+        "id": "LZ_AEN",
+        "received": 90.07242113918034,
+        "transmitted": 78.91499162341576
+      },
+      {
+        "id": "LZ_CPS",
+        "received": 90.69837727483208,
+        "transmitted": 84.09449759613756
+      },
+      {
+        "id": "LZ_HOUSTON",
+        "received": 92.03210708299224,
+        "transmitted": 101.42794180138328
+      },
+      {
+        "id": "LZ_LCRA",
+        "received": 90.3860062153371,
+        "transmitted": 82.1288639803983
+      },
+      {
+        "id": "LZ_NORTH",
+        "received": 91.7577819679533,
+        "transmitted": 97.19295234481163
+      },
+      {
+        "id": "LZ_RAYBN",
+        "received": 91.52277471262414,
+        "transmitted": 93.53611068782371
+      },
+      {
+        "id": "LZ_SOUTH",
+        "received": 90.45745435903775,
+        "transmitted": 79.8577336270615
+      },
+      {
+        "id": "LZ_WEST",
+        "received": 88.7537923898451,
+        "transmitted": 67.01975499151574
+      }
+    ],
+    "edges": [
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 7.3394513471966905
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_BUSAVG",
+        "weight": 7.750392001164396
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 7.650652894619089
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_BUSAVG",
+        "weight": 6.543248873642065
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 6.861071741627681
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 7.088881447943357
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_BUSAVG",
+        "weight": 5.111393034503859
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_BUSAVG",
+        "weight": 5.8731766787423885
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 7.503805247837639
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_BUSAVG",
+        "weight": 5.362969667926728
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 7.42551178620322
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_BUSAVG",
+        "weight": 7.162868524309948
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 5.491673086078229
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 5.026666092870222
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HOUSTON",
+        "weight": 7.73298908698829
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_HOUSTON",
+        "weight": 7.822020839498202
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 7.329937428391137
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HOUSTON",
+        "weight": 6.232134365695698
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.896454513054005
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 6.714399076795346
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HOUSTON",
+        "weight": 5.320115598885311
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HOUSTON",
+        "weight": 5.9606977281510884
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HOUSTON",
+        "weight": 7.9761065238679425
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HOUSTON",
+        "weight": 5.464600772420066
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 7.136949750533665
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HOUSTON",
+        "weight": 6.820197246506584
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 5.6224234019226955
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 4.734916156217151
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HUBAVG",
+        "weight": 7.72621140337528
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 7.401602658726031
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 7.409967134875192
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HUBAVG",
+        "weight": 6.350203394912031
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 6.977811402130149
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 7.172150104467012
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HUBAVG",
+        "weight": 5.259451635900665
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HUBAVG",
+        "weight": 5.984572057262736
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 7.497283504706237
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HUBAVG",
+        "weight": 5.488776642708484
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 7.189097280065955
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HUBAVG",
+        "weight": 6.9109625517888755
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 5.62406730571531
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 5.245287042099912
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_NORTH",
+        "weight": 7.986158336157448
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 7.2613104203459375
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_NORTH",
+        "weight": 7.760074345343096
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_NORTH",
+        "weight": 6.974956132082588
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 6.426727913720483
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_NORTH",
+        "weight": 7.15740683157766
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_NORTH",
+        "weight": 4.677333921648628
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_NORTH",
+        "weight": 5.5037512950771275
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 7.5102175090086725
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_NORTH",
+        "weight": 4.983275590166357
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_NORTH",
+        "weight": 7.941249123538766
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_NORTH",
+        "weight": 7.698136072718252
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 5.0563534204532425
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_NORTH",
+        "weight": 4.881359988362702
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_PAN",
+        "weight": 7.76031086470415
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 7.02154559730892
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_PAN",
+        "weight": 7.555374434768
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_PAN",
+        "weight": 7.928125381283713
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_PAN",
+        "weight": 6.267524436315329
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_PAN",
+        "weight": 7.057308077650022
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_PAN",
+        "weight": 4.837527589733912
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_PAN",
+        "weight": 5.436723908337976
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 7.2888314460005805
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_PAN",
+        "weight": 5.069003453604023
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_PAN",
+        "weight": 7.690645332011706
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_PAN",
+        "weight": 7.444702874967142
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_PAN",
+        "weight": 5.137253783855344
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_PAN",
+        "weight": 4.349308933320023
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_SOUTH",
+        "weight": 7.413756198525507
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 7.06843367981256
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_SOUTH",
+        "weight": 7.561697694030461
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 6.652095221806285
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_SOUTH",
+        "weight": 5.720635073356898
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_SOUTH",
+        "weight": 6.38150400037682
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_SOUTH",
+        "weight": 6.229604486407045
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_SOUTH",
+        "weight": 6.935502656926115
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 7.3396981283825715
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_SOUTH",
+        "weight": 6.376860774817613
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 6.462799718222288
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_SOUTH",
+        "weight": 6.220005106461278
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_SOUTH",
+        "weight": 6.802173828082266
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_SOUTH",
+        "weight": 4.550087222472356
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_WEST",
+        "weight": 7.705470470333789
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 6.917015412838731
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_WEST",
+        "weight": 7.820878955694875
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_WEST",
+        "weight": 7.449860560373482
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_WEST",
+        "weight": 6.463202920652988
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_WEST",
+        "weight": 6.4299821579211365
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_WEST",
+        "weight": 4.852641781047971
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_WEST",
+        "weight": 5.5819996810906565
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 7.1243447994670515
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_WEST",
+        "weight": 5.1745173083663945
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_WEST",
+        "weight": 7.186295511376471
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_WEST",
+        "weight": 6.886330673724066
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_WEST",
+        "weight": 5.135934881468879
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_WEST",
+        "weight": 6.852228561592207
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_AEN",
+        "weight": 6.57414671947381
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 6.47117820945633
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_AEN",
+        "weight": 6.778450200364346
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_AEN",
+        "weight": 5.7725084780186755
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_AEN",
+        "weight": 5.312304525392256
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 7.400932653810511
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_AEN",
+        "weight": 5.73605309276407
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_AEN",
+        "weight": 7.165984902638564
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 6.765799106402302
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_AEN",
+        "weight": 9.313002787292435
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_AEN",
+        "weight": 5.91585615777533
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_AEN",
+        "weight": 5.733545094040393
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 7.0742369765617275
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_AEN",
+        "weight": 4.058422235189569
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_CPS",
+        "weight": 7.115757738170619
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 6.852480102584478
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_CPS",
+        "weight": 7.2724236787780425
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_CPS",
+        "weight": 6.382752151390449
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_CPS",
+        "weight": 5.568077777756901
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 7.797952402923819
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_CPS",
+        "weight": 6.203862841636984
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_CPS",
+        "weight": 6.776632409027007
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 7.078990599147997
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_CPS",
+        "weight": 6.900623832772518
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_CPS",
+        "weight": 6.232241521762711
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_CPS",
+        "weight": 6.0274194885438686
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 6.075281920541055
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_CPS",
+        "weight": 4.413880809795633
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 7.699090567463982
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_HOUSTON",
+        "weight": 7.746595067645464
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 7.714552710101108
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 7.3839232564768515
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_HOUSTON",
+        "weight": 6.309948760319515
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.975437247012134
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 6.736197593566503
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_HOUSTON",
+        "weight": 5.393452728603472
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_HOUSTON",
+        "weight": 5.982460579091562
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_HOUSTON",
+        "weight": 5.57220331061268
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 7.196765537756322
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_HOUSTON",
+        "weight": 6.872864423902356
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 5.715727138521289
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 4.732888161919007
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_LCRA",
+        "weight": 6.669530579478426
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.42814967139783
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_LCRA",
+        "weight": 6.841280692422168
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 5.943280789062381
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_LCRA",
+        "weight": 5.36943656561378
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 7.335674891094335
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_LCRA",
+        "weight": 5.909500301295973
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_LCRA",
+        "weight": 9.01368994086816
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_LCRA",
+        "weight": 7.0745101236639325
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.7559218301135235
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 6.007457799084017
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_LCRA",
+        "weight": 5.816363675031104
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 6.981611354306063
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_LCRA",
+        "weight": 4.239598001905442
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_NORTH",
+        "weight": 7.881559364382877
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 7.187389102238317
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_NORTH",
+        "weight": 7.655501426668779
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_NORTH",
+        "weight": 8.075707085475297
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_NORTH",
+        "weight": 6.901128454556979
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 6.34308954220698
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_NORTH",
+        "weight": 7.026316544916898
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_NORTH",
+        "weight": 4.897829054450372
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_NORTH",
+        "weight": 5.465667240559892
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 7.443636921608429
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_NORTH",
+        "weight": 5.140612396351864
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_NORTH",
+        "weight": 7.883677715581859
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 5.06408678358602
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_NORTH",
+        "weight": 4.791580335368742
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_RAYBN",
+        "weight": 7.857490175115486
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 7.099561089728143
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_RAYBN",
+        "weight": 7.6035699506125844
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 8.094512876865373
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_RAYBN",
+        "weight": 6.881814757653583
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 6.304626661519428
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 6.949133909734559
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_RAYBN",
+        "weight": 4.921382487647332
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_RAYBN",
+        "weight": 5.455423584570418
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 7.345869519719571
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_RAYBN",
+        "weight": 5.151761129742978
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 8.154820417587722
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 4.984226281130721
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 4.718581870996233
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_SOUTH",
+        "weight": 6.980696992363559
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 6.771727832386361
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_SOUTH",
+        "weight": 7.168314227494331
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 6.163182520654137
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_SOUTH",
+        "weight": 5.543470154544405
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_SOUTH",
+        "weight": 7.98163736937913
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 6.012502090448268
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_SOUTH",
+        "weight": 7.003363107482984
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_SOUTH",
+        "weight": 6.3358509612038745
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 7.076943510230003
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_SOUTH",
+        "weight": 7.136655667709535
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 6.0742943997570045
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_SOUTH",
+        "weight": 5.783865945977616
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 4.424949579406557
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_WEST",
+        "weight": 7.341106980794998
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 6.54828897052787
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_WEST",
+        "weight": 7.689333354724017
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.817282011772609
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_WEST",
+        "weight": 5.345067393371306
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 6.170439328837764
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_WEST",
+        "weight": 9.222207734743394
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_WEST",
+        "weight": 4.6205738472090365
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_WEST",
+        "weight": 5.338176198821219
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 6.720493154890772
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_WEST",
+        "weight": 4.994000645906613
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.57896800913645
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_WEST",
+        "weight": 6.275171294270372
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 5.092683464838672
+      }
+    ],
+    "total_connectedness_pct": 91.18879457692127
+  },
+  "2026": {
+    "nodes": [
+      {
+        "id": "HB_BUSAVG",
+        "received": 91.98323339109379,
+        "transmitted": 105.50534871474485
+      },
+      {
+        "id": "HB_HOUSTON",
+        "received": 91.38668441003543,
+        "transmitted": 94.59177176764952
+      },
+      {
+        "id": "HB_HUBAVG",
+        "received": 92.07000865165107,
+        "transmitted": 107.12726582658185
+      },
+      {
+        "id": "HB_NORTH",
+        "received": 91.54231500014677,
+        "transmitted": 98.82853656195873
+      },
+      {
+        "id": "HB_PAN",
+        "received": 90.55303108123746,
+        "transmitted": 88.56044163495285
+      },
+      {
+        "id": "HB_SOUTH",
+        "received": 91.24360061841531,
+        "transmitted": 94.49877118213745
+      },
+      {
+        "id": "HB_WEST",
+        "received": 91.0421580658634,
+        "transmitted": 93.51177045835306
+      },
+      {
+        "id": "LZ_AEN",
+        "received": 90.36934163325829,
+        "transmitted": 79.91897180011459
+      },
+      {
+        "id": "LZ_CPS",
+        "received": 91.35606119864782,
+        "transmitted": 95.560002031281
+      },
+      {
+        "id": "LZ_HOUSTON",
+        "received": 91.19900054573972,
+        "transmitted": 91.72965379253093
+      },
+      {
+        "id": "LZ_LCRA",
+        "received": 89.85378441248686,
+        "transmitted": 78.82737273675451
+      },
+      {
+        "id": "LZ_NORTH",
+        "received": 91.10862883199367,
+        "transmitted": 93.95200808208688
+      },
+      {
+        "id": "LZ_RAYBN",
+        "received": 90.99682193702796,
+        "transmitted": 91.3427239838548
+      },
+      {
+        "id": "LZ_SOUTH",
+        "received": 88.43434867099221,
+        "transmitted": 67.42849883345589
+      },
+      {
+        "id": "LZ_WEST",
+        "received": 90.09731290970646,
+        "transmitted": 81.85319395183932
+      }
+    ],
+    "edges": [
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 7.013707337812349
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_BUSAVG",
+        "weight": 7.932671455848695
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 7.817487822727083
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_BUSAVG",
+        "weight": 6.636600157320789
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 6.756908332067173
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 6.755051035516548
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_BUSAVG",
+        "weight": 5.519777882129047
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_BUSAVG",
+        "weight": 6.595238249631581
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_BUSAVG",
+        "weight": 6.783185255819539
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_BUSAVG",
+        "weight": 5.1123694044523
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_BUSAVG",
+        "weight": 7.402440533541752
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_BUSAVG",
+        "weight": 7.328971422177218
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_BUSAVG",
+        "weight": 4.382722063685191
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_BUSAVG",
+        "weight": 5.946102438364533
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HOUSTON",
+        "weight": 7.695536078726771
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_HOUSTON",
+        "weight": 7.9403549945065155
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 7.062557658065797
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HOUSTON",
+        "weight": 6.188571286176096
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.952049222989326
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 6.2747958436364275
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HOUSTON",
+        "weight": 6.1544123053804025
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HOUSTON",
+        "weight": 6.763253970689735
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HOUSTON",
+        "weight": 8.393194447966772
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HOUSTON",
+        "weight": 5.198580463590497
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HOUSTON",
+        "weight": 6.419024523213423
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HOUSTON",
+        "weight": 6.386369657869581
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HOUSTON",
+        "weight": 4.396803354035454
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HOUSTON",
+        "weight": 5.561180603188639
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_HUBAVG",
+        "weight": 7.83757967791218
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 7.129988414862964
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 7.4191869098048775
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_HUBAVG",
+        "weight": 6.553780568007182
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 6.937232287530729
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 7.00586105757792
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_HUBAVG",
+        "weight": 5.7237171025132305
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_HUBAVG",
+        "weight": 6.769252403834998
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_HUBAVG",
+        "weight": 6.904416365317536
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_HUBAVG",
+        "weight": 5.240414213444615
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_HUBAVG",
+        "weight": 6.979006181352607
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_HUBAVG",
+        "weight": 6.848764901114357
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_HUBAVG",
+        "weight": 4.492671305090753
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_HUBAVG",
+        "weight": 6.2281372632871115
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_NORTH",
+        "weight": 8.258335074165341
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 6.813185749655004
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_NORTH",
+        "weight": 7.929962869653632
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_NORTH",
+        "weight": 6.9333118690037
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 6.233410653529951
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_NORTH",
+        "weight": 6.6660595061144425
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_NORTH",
+        "weight": 5.034809429750318
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_NORTH",
+        "weight": 6.165350489159181
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_NORTH",
+        "weight": 6.572213247501052
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_NORTH",
+        "weight": 4.839860880484345
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_NORTH",
+        "weight": 8.098518631784225
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_NORTH",
+        "weight": 8.07950217881819
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_NORTH",
+        "weight": 4.141842351651639
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_NORTH",
+        "weight": 5.775952068875758
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_PAN",
+        "weight": 7.729547287212394
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 6.498625275323302
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_PAN",
+        "weight": 7.700726023947829
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_PAN",
+        "weight": 7.665871681481205
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_PAN",
+        "weight": 6.25403221047253
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_PAN",
+        "weight": 7.442728352431298
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_PAN",
+        "weight": 5.1086843424787745
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_PAN",
+        "weight": 6.269396163183881
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_PAN",
+        "weight": 6.277094058734528
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_PAN",
+        "weight": 5.103960486857685
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_PAN",
+        "weight": 7.395674692226571
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_PAN",
+        "weight": 7.015878873922385
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_PAN",
+        "weight": 4.335884263645979
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_PAN",
+        "weight": 5.754927369319104
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_SOUTH",
+        "weight": 7.456877811419541
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 6.942925042085618
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_SOUTH",
+        "weight": 7.752225216694954
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 6.5268127301195005
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_SOUTH",
+        "weight": 6.005421550377773
+      },
+      {
+        "source": "HB_WEST",
+        "target": "HB_SOUTH",
+        "weight": 6.38151780722377
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_SOUTH",
+        "weight": 6.946724604439612
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_SOUTH",
+        "weight": 8.072035857629249
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_SOUTH",
+        "weight": 6.72200998499717
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_SOUTH",
+        "weight": 5.833064319672434
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_SOUTH",
+        "weight": 5.99141169500639
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_SOUTH",
+        "weight": 5.9082090968256855
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_SOUTH",
+        "weight": 5.064942675694167
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_SOUTH",
+        "weight": 5.639422226229445
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "HB_WEST",
+        "weight": 7.559244741153677
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 6.283316357661478
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "HB_WEST",
+        "weight": 7.899025068499939
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "HB_WEST",
+        "weight": 7.093789995857111
+      },
+      {
+        "source": "HB_PAN",
+        "target": "HB_WEST",
+        "weight": 7.16339330852052
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "HB_WEST",
+        "weight": 6.364018373449213
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "HB_WEST",
+        "weight": 5.161770194619764
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "HB_WEST",
+        "weight": 6.48972099591384
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "HB_WEST",
+        "weight": 6.058543207019963
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "HB_WEST",
+        "weight": 5.208115344003271
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "HB_WEST",
+        "weight": 6.798711635217228
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "HB_WEST",
+        "weight": 6.407571469979735
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "HB_WEST",
+        "weight": 4.47822766969061
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "HB_WEST",
+        "weight": 8.076709704277066
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_AEN",
+        "weight": 7.04787122244085
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 7.131708689643629
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_AEN",
+        "weight": 7.4022679721047275
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_AEN",
+        "weight": 6.099945958531148
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_AEN",
+        "weight": 5.6753954581998585
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 8.035095931040345
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_AEN",
+        "weight": 5.982743346263982
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_AEN",
+        "weight": 7.947349867598633
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_AEN",
+        "weight": 6.949348794902904
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_AEN",
+        "weight": 6.267884994352999
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_AEN",
+        "weight": 5.786761464462598
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_AEN",
+        "weight": 5.595342255228428
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_AEN",
+        "weight": 5.068900565212289
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_AEN",
+        "weight": 5.378725113275896
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_CPS",
+        "weight": 7.237771053670182
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 6.722921457932218
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_CPS",
+        "weight": 7.520534269530657
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_CPS",
+        "weight": 6.419338145967389
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_CPS",
+        "weight": 5.974487099631485
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 8.027023789337614
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_CPS",
+        "weight": 6.457212541443185
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_CPS",
+        "weight": 6.848286905526238
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_CPS",
+        "weight": 6.516728945159053
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_CPS",
+        "weight": 6.4533509462228595
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_CPS",
+        "weight": 5.968836987373371
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_CPS",
+        "weight": 5.841996959295933
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_CPS",
+        "weight": 5.616063413048605
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_CPS",
+        "weight": 5.75150868450903
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 7.64280687378153
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_HOUSTON",
+        "weight": 8.622224435674774
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_HOUSTON",
+        "weight": 7.897269639151483
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.993997082879422
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_HOUSTON",
+        "weight": 6.134850795493063
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.9179035610195605
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 6.215058357946872
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_HOUSTON",
+        "weight": 6.1784754514055855
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_HOUSTON",
+        "weight": 6.736541370533475
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_HOUSTON",
+        "weight": 5.2238527445532865
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_HOUSTON",
+        "weight": 6.365428039328915
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_HOUSTON",
+        "weight": 6.339053570389246
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_HOUSTON",
+        "weight": 4.4130809877483275
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_HOUSTON",
+        "weight": 5.5184576358341815
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_LCRA",
+        "weight": 6.657164055843488
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.201576308199516
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_LCRA",
+        "weight": 6.925058466479678
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 5.94749287784209
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_LCRA",
+        "weight": 5.730118791100538
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 6.9257556657720665
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_LCRA",
+        "weight": 6.133476286166091
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_LCRA",
+        "weight": 6.347693968980119
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_LCRA",
+        "weight": 7.710493831889802
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_LCRA",
+        "weight": 6.090188115109667
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_LCRA",
+        "weight": 5.8459240463737725
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_LCRA",
+        "weight": 5.550958865963746
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_LCRA",
+        "weight": 8.321689246358421
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_LCRA",
+        "weight": 5.4661938864078845
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_NORTH",
+        "weight": 8.173324184236504
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 6.485657778946033
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_NORTH",
+        "weight": 7.795950880979552
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_NORTH",
+        "weight": 8.46601180858859
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_NORTH",
+        "weight": 6.96718733021927
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 5.95746633088992
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_NORTH",
+        "weight": 6.6712910993248125
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_NORTH",
+        "weight": 4.963724537251503
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_NORTH",
+        "weight": 5.946390094693398
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_NORTH",
+        "weight": 6.274378490072947
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_NORTH",
+        "weight": 4.962858868664568
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_NORTH",
+        "weight": 8.437024181888656
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_NORTH",
+        "weight": 4.19080637596625
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_NORTH",
+        "weight": 5.816556870271662
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_RAYBN",
+        "weight": 8.29465628466214
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 6.595075332352633
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_RAYBN",
+        "weight": 7.830854742205173
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 8.667605585794123
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_RAYBN",
+        "weight": 6.784455108483141
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 6.018780293121055
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 6.397621691456671
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_RAYBN",
+        "weight": 4.921982298091493
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_RAYBN",
+        "weight": 5.966850724955905
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_RAYBN",
+        "weight": 6.369917106186921
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_RAYBN",
+        "weight": 4.8099766687854775
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_RAYBN",
+        "weight": 8.667479416341695
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_RAYBN",
+        "weight": 4.070975482066232
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_RAYBN",
+        "weight": 5.600591202525305
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_SOUTH",
+        "weight": 6.495945982491347
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 5.94529040572242
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_SOUTH",
+        "weight": 6.754479970458544
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 5.804074881765859
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_SOUTH",
+        "weight": 5.550989267874634
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_SOUTH",
+        "weight": 6.828268001299495
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 6.022703394032212
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_SOUTH",
+        "weight": 5.861218434152717
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_SOUTH",
+        "weight": 7.649304764878682
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_SOUTH",
+        "weight": 5.819605028345124
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_SOUTH",
+        "weight": 9.37533245567639
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_SOUTH",
+        "weight": 5.633351745505158
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_SOUTH",
+        "weight": 5.355055453315954
+      },
+      {
+        "source": "LZ_WEST",
+        "target": "LZ_SOUTH",
+        "weight": 5.338728885473688
+      },
+      {
+        "source": "HB_BUSAVG",
+        "target": "LZ_WEST",
+        "weight": 7.418688387028935
+      },
+      {
+        "source": "HB_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 6.2055691817776015
+      },
+      {
+        "source": "HB_HUBAVG",
+        "target": "LZ_WEST",
+        "weight": 7.845884256520484
+      },
+      {
+        "source": "HB_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.844363422534511
+      },
+      {
+        "source": "HB_PAN",
+        "target": "LZ_WEST",
+        "weight": 6.2618790445448145
+      },
+      {
+        "source": "HB_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 6.290826529618466
+      },
+      {
+        "source": "HB_WEST",
+        "target": "LZ_WEST",
+        "weight": 9.105650139218815
+      },
+      {
+        "source": "LZ_AEN",
+        "target": "LZ_WEST",
+        "weight": 5.147694343395794
+      },
+      {
+        "source": "LZ_CPS",
+        "target": "LZ_WEST",
+        "weight": 6.4788232466886395
+      },
+      {
+        "source": "LZ_HOUSTON",
+        "target": "LZ_WEST",
+        "weight": 5.998830745397759
+      },
+      {
+        "source": "LZ_LCRA",
+        "target": "LZ_WEST",
+        "weight": 5.197750945993786
+      },
+      {
+        "source": "LZ_NORTH",
+        "target": "LZ_WEST",
+        "weight": 6.599438490359177
+      },
+      {
+        "source": "LZ_RAYBN",
+        "target": "LZ_WEST",
+        "weight": 6.248025097065706
+      },
+      {
+        "source": "LZ_SOUTH",
+        "target": "LZ_WEST",
+        "weight": 4.453889079561977
+      }
+    ],
+    "total_connectedness_pct": 90.88242209055308
+  }
+}

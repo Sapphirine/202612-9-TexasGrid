@@ -1,0 +1,181 @@
+{
+  "study_cutoff": "2026-10-31",
+  "seasonal_window": "July 1 through October 31 in 2023-2026",
+  "sources": [
+    {
+      "filename": "ercot_rtm_2023.zip",
+      "provider": "ERCOT",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=969805139",
+      "retrieved_utc": "2026-11-08T02:47:57.176224+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 14000500,
+      "sha256": "e22179bf7efe1b7f6ac25f8757e97d8d11c27de3638523da4166727f5d5652cb"
+    },
+    {
+      "filename": "ercot_rtm_2024.zip",
+      "provider": "ERCOT",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1065471230",
+      "retrieved_utc": "2026-11-08T02:48:01.281287+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 14288420,
+      "sha256": "cffa1d6011ca8272af9ba3ba0d0afa397d728ea4ce8d05abe96fe3fe6662adac"
+    },
+    {
+      "filename": "ercot_rtm_2025.zip",
+      "provider": "ERCOT",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1177737535",
+      "retrieved_utc": "2026-11-08T02:48:04.116941+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 13969454,
+      "sha256": "522a26678575b93bbc7e2c040760eead52c4aae484e0f353c603d5b1a0378faa"
+    },
+    {
+      "filename": "ercot_rtm_2026.zip",
+      "provider": "ERCOT",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1293442632",
+      "retrieved_utc": "2026-11-08T02:48:07.504681+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 11374189,
+      "sha256": "31aa7d9e1721ce07c8ba184e93ce7b3e9ee5a2b02a9e71e075c9c60f3f4e71d4"
+    },
+    {
+      "filename": "eia930_2023_H2.csv",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jul_Dec.csv",
+      "retrieved_utc": "2026-11-08T02:48:09.813005+00:00",
+      "http_status": 200,
+      "last_modified": "Sat, 07 Nov 2026 15:41:17 GMT",
+      "bytes": 42574041,
+      "sha256": "c719fc1b513eec8982ce209b6e3173fc64b2d0d243f83d3bf0d8d1adf6222de2"
+    },
+    {
+      "filename": "eia860m_september_2023.xlsx",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/september_generator2023.xlsx",
+      "retrieved_utc": "2026-11-08T02:48:09.477751+00:00",
+      "http_status": 200,
+      "last_modified": "Tue, 24 Oct 2023 15:58:12 GMT",
+      "bytes": 9716365,
+      "sha256": "97f03360bd5d8d2741d47584eba4b9f004e100a5334c806a30dfd5d6f0891b86"
+    },
+    {
+      "filename": "eia930_2024_H2.csv",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jul_Dec.csv",
+      "retrieved_utc": "2026-11-08T02:48:09.880491+00:00",
+      "http_status": 200,
+      "last_modified": "Sat, 07 Nov 2026 15:41:29 GMT",
+      "bytes": 47928993,
+      "sha256": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f"
+    },
+    {
+      "filename": "eia860m_september_2024.xlsx",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/september_generator2024.xlsx",
+      "retrieved_utc": "2026-11-08T02:48:10.558154+00:00",
+      "http_status": 200,
+      "last_modified": "Thu, 24 Oct 2024 14:45:29 GMT",
+      "bytes": 12282503,
+      "sha256": "b8f123c4b8655ba384b88d4326527541c435ec46257b265c83fa1b5445fe0df9"
+    },
+    {
+      "filename": "eia930_2025_H2.csv",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jul_Dec.csv",
+      "retrieved_utc": "2026-11-08T02:48:11.034856+00:00",
+      "http_status": 200,
+      "last_modified": "Sat, 07 Nov 2026 15:41:42 GMT",
+      "bytes": 48256021,
+      "sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1"
+    },
+    {
+      "filename": "eia860m_september_2025.xlsx",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/september_generator2025.xlsx",
+      "retrieved_utc": "2026-11-08T02:48:11.119777+00:00",
+      "http_status": 200,
+      "last_modified": "Fri, 24 Oct 2025 15:41:56 GMT",
+      "bytes": 12885889,
+      "sha256": "069de3bee5de7c560297a814a3e90beeb6b5e10642c5c83bf4a49c4ef74da08b"
+    },
+    {
+      "filename": "eia930_2026_H2.csv",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jul_Dec.csv",
+      "retrieved_utc": "2026-11-08T02:48:11.624334+00:00",
+      "http_status": 200,
+      "last_modified": "Sat, 07 Nov 2026 15:41:55 GMT",
+      "bytes": 33963167,
+      "sha256": "c0d96df1aeaf1d476c9ca22a242516bea732d6a0eed1b34baca15dba9a434c89"
+    },
+    {
+      "filename": "eia860m_september_2026.xlsx",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/electricity/data/eia860m/xls/september_generator2026.xlsx",
+      "retrieved_utc": "2026-11-08T02:48:12.276393+00:00",
+      "http_status": 200,
+      "last_modified": "Fri, 23 Oct 2026 15:32:18 GMT",
+      "bytes": 14013970,
+      "sha256": "bcef74e1af991680731aeecfda967f5950db4ce739bb584edd8b8774c7e6da17"
+    },
+    {
+      "filename": "weather_2023.json",
+      "provider": "Open-Meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.76%2C32.78%2C30.27&longitude=-95.37%2C-96.80%2C-97.74&start_date=2023-07-01&end_date=2023-11-01&hourly=temperature_2m&timezone=UTC&models=era5",
+      "retrieved_utc": "2026-11-08T02:51:09.595869+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 214904,
+      "sha256": "a3efb25a48281df16a7eec2242429c0a28724877f1688066ccda318234887bdc"
+    },
+    {
+      "filename": "weather_2024.json",
+      "provider": "Open-Meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.76%2C32.78%2C30.27&longitude=-95.37%2C-96.80%2C-97.74&start_date=2024-07-01&end_date=2024-11-01&hourly=temperature_2m&timezone=UTC&models=era5",
+      "retrieved_utc": "2026-11-08T02:51:10.514686+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 215079,
+      "sha256": "bb84df1cf0f48e5828b6f33d1c2b54d61d38fa48e59518af6aefd9e75b99a7d2"
+    },
+    {
+      "filename": "weather_2025.json",
+      "provider": "Open-Meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.76%2C32.78%2C30.27&longitude=-95.37%2C-96.80%2C-97.74&start_date=2025-07-01&end_date=2025-11-01&hourly=temperature_2m&timezone=UTC&models=era5",
+      "retrieved_utc": "2026-11-08T02:51:11.466171+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 215047,
+      "sha256": "48d40010f079125179b27b43a09c409adb20efaa5ed9c706b31dd9ececeb9f59"
+    },
+    {
+      "filename": "weather_2026.json",
+      "provider": "Open-Meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.76%2C32.78%2C30.27&longitude=-95.37%2C-96.80%2C-97.74&start_date=2026-07-01&end_date=2026-11-01&hourly=temperature_2m&timezone=UTC&models=era5",
+      "retrieved_utc": "2026-11-08T02:51:12.291745+00:00",
+      "http_status": 200,
+      "last_modified": null,
+      "bytes": 215069,
+      "sha256": "ff76b9b8c9685f340f3399fd4a2e3523d640e33abdad40da6bbd057999d04430"
+    },
+    {
+      "filename": "henry_hub_daily.xls",
+      "provider": "EIA",
+      "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls",
+      "retrieved_utc": "2026-11-08T02:48:16.884345+00:00",
+      "http_status": 200,
+      "last_modified": "Wed, 04 Nov 2026 14:51:40 GMT",
+      "bytes": 295936,
+      "sha256": "de1a4694257b3a8acc161087c268111d908b974b8963c122323fa6ba002c750b"
+    }
+  ],
+  "data_terms": {
+    "EIA": "U.S. government data, public domain; cite EIA",
+    "ERCOT": "ERCOT public market data subject to ERCOT Terms of Use; source download URLs retained",
+    "Open-Meteo": "CC BY 4.0; ERA5 reanalysis; noncommercial academic use"
+  }
+}

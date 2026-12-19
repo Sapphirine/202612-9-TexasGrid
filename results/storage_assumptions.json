@@ -1,0 +1,27 @@
+{
+  "power_mw": 1,
+  "energy_mwh": [
+    2,
+    4
+  ],
+  "round_trip_efficiency": 0.85,
+  "interval_hours": 0.25,
+  "initial_soc_mwh": 0,
+  "terminal_soc_mwh": 0,
+  "wear_usd_mwh": 0,
+  "objective": "Energy-only settlement revenue after charging costs and efficiency losses",
+  "oracle": "Perfect foresight for one local calendar day, solved with HiGHS LP and exact operating-mode MILP when the relaxation cycles",
+  "feasible_policy": "Charge at 11:00-15:00 local and discharge at 18:00-22:00, respecting energy and power constraints",
+  "costs_excluded": [
+    "capital",
+    "fixed O&M",
+    "battery degradation",
+    "ancillary-service payments",
+    "network charges",
+    "market impact"
+  ],
+  "days_solved": 1968,
+  "milp_days": 75,
+  "max_mip_gap": 1.7995379268404626e-16,
+  "wall_seconds": 19.024
+}

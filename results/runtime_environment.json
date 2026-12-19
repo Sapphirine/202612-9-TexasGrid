@@ -1,0 +1,11 @@
+{
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "duckdb_memory_limit": "1GB",
+  "duckdb_threads": 4,
+  "timing_scope": "Read four Parquet partitions and compute count, mean and maximum by settlement point; 3 alternating-order runs on one laptop",
+  "cpu": "AMD Ryzen 7 7840H",
+  "physical_cores": 8,
+  "logical_processors": 16,
+  "installed_ram_gib": 15.29
+}

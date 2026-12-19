@@ -1,0 +1,28 @@
+{
+  "year": 2026,
+  "etl_version": 2,
+  "source_sha256": "31aa7d9e1721ce07c8ba184e93ce7b3e9ee5a2b02a9e71e075c9c60f3f4e71d4",
+  "rows": 671140,
+  "input_rows": 671140,
+  "duplicate_rows_removed": 0,
+  "invalid_rows_removed": 0,
+  "settlement_points": [
+    "HB_BUSAVG",
+    "HB_HOUSTON",
+    "HB_HUBAVG",
+    "HB_NORTH",
+    "HB_PAN",
+    "HB_SOUTH",
+    "HB_WEST",
+    "LZ_AEN",
+    "LZ_CPS",
+    "LZ_HOUSTON",
+    "LZ_LCRA",
+    "LZ_NORTH",
+    "LZ_RAYBN",
+    "LZ_SOUTH",
+    "LZ_WEST"
+  ],
+  "seconds": 6.687,
+  "parquet_bytes": 1674268
+}

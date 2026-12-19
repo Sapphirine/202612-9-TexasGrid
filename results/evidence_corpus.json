@@ -1,0 +1,51 @@
+[
+  {
+    "id": "E01",
+    "title": "Historical price spikes and seasonal scope",
+    "artifact": "season_summary.csv",
+    "text": "The study covers July through October in 2023, 2024, 2025 and 2026, with 2,952 hourly observations per year. A spike is an hour containing at least one 15-minute HB_HUBAVG price at or above the threshold. At 500 USD/MWh there were 128 spike hours in 2023 and 3 in 2026. The corresponding raw rates were 4.336% and 0.102%. Average prices were 87.26 and 34.98 USD/MWh."
+  },
+  {
+    "id": "E02",
+    "title": "Matching net load temperature and common support",
+    "artifact": "matched_comparisons.csv",
+    "text": "Coarsened comparisons match net-load quintile, 5-degree-Celsius temperature bin, 3-hour local block and calendar month. Net load equals demand minus solar and wind. Reference weights follow the 2023 distribution on common cells. For 2026 versus 2023 at 500 USD/MWh, matched rates were 4.773% and 0.089%, a difference of -4.685 percentage points. A 300-replicate day bootstrap gave a 95% interval from -6.147 to -3.403 percentage points. Common support covered 86.59% of 2023 hours and 82.55% of 2026 hours. This comparison describes associations."
+  },
+  {
+    "id": "E03",
+    "title": "Battery capacity and vintage generator inventories",
+    "artifact": "battery_capacity.csv",
+    "text": "Independent September EIA-860M Operating snapshots show ERCO battery nameplate capacity of 3156.4 MW in 2023, 5707.4 MW in 2024, 10977.1 MW in 2025 and 19194.6 MW in 2026. The 2026 snapshot contains 266 units and 31719.8 MWh. These are September inventory vintages. EIA-930 historical battery dispatch can be missing under older schemas and is retained as missing."
+  },
+  {
+    "id": "E04",
+    "title": "Forecast target validation split and alert accuracy",
+    "artifact": "forecast_metrics.csv",
+    "text": "The selected model is Logistic price + calendar. It predicts whether a target hour contains a 15-minute price at or above 200 USD/MWh. Prices end at least one hour before the target starts. Training uses 2023-2024, validation uses 2025, and the held-out test uses 2026, all July-October. On 2952 test hours with 31 positives, Brier score was 0.00961, average precision 0.25468, precision 0.46154 and recall 0.19355. There were 13 alerts. The validation-selected alert threshold was 0.14729. Low recall limits the alerts as an operational warning service."
+  },
+  {
+    "id": "E05",
+    "title": "Storage arbitrage dispatch assumptions and revenues",
+    "artifact": "arbitrage_summary.csv",
+    "text": "The price-taking battery has 1 MW power, 2 MWh energy and 85% round-trip efficiency, with empty initial and final daily state of charge. Perfect-foresight energy margins at HB_HUBAVG averaged 1160.34 USD per MW-day in 2023 and 120.26 in 2026. The fixed-clock policy charges at 11:00-15:00 and discharges at 18:00-22:00 local time. Its corresponding margins were 572.97 and 54.80 USD per MW-day. Costs for capital, degradation, network charges and ancillary-service payments are outside the model. The foresight result is an opportunity benchmark."
+  },
+  {
+    "id": "E06",
+    "title": "Directed price connectedness network and interpretation",
+    "artifact": "connectedness_summary.csv",
+    "text": "The graph uses 15 hubs and load zones, an order-2 VAR of changes in asinh(price/100), and a 24-hour generalized forecast-error variance decomposition. Total connectedness was 92.82% in 2023 and 90.88% in 2026. An edge runs from the shock source to the forecast-error receiver. Shared shocks and derived hub averages contribute to connectedness. Graph edges describe predictive relationships."
+  },
+  {
+    "id": "E07",
+    "title": "Causal interpretation limitations and RTC+B market reform",
+    "artifact": "study_interpretation",
+    "url": "https://www.ercot.com/services/comm/mkt_notices/M-F110525-03",
+    "text": "ERCOT planned RTC+B implementation for December 5, 2025. Therefore 2026 follows a market-design change as battery capacity also grows. Solar expansion, weather, fuel prices, outages, demand response and unobserved reserve conditions can change prices. Matching observed net load and temperature cannot isolate a battery-only causal effect. The project estimates conditional associations and realized energy arbitrage opportunities. Pre-reform 2024 and 2025 comparisons are reported separately."
+  },
+  {
+    "id": "E08",
+    "title": "Data engineering query benchmark replay and source provenance",
+    "artifact": "data_quality.json",
+    "text": "The source lake retains 3,091,108 price rows, including distinct settlement-point types, and joins 11,808 seasonal hours. UTC interval starts align prices, EIA hour-ending data and weather. The core joins have zero missing demand, net load, temperature and gas values. Parquet queries use DuckDB with a 1-GB memory limit and four threads. Median measured group-by time was 0.03959 seconds for DuckDB and 0.71139 seconds for pandas across three runs. SQLite ingestion is idempotent on mode, timestamp, settlement point and type. Real-time and replay records carry separate modes. Every downloaded source has a SHA-256 checksum."
+  }
+]

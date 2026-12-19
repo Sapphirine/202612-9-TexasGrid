@@ -1,0 +1,43 @@
+{
+  "target": "Any HB_HUBAVG 15-minute price >= 200 USD/MWh in target hour",
+  "information_cutoff": "For target hour t, prices end no later than t-1h. This one-hour publication buffer excludes same-hour values.",
+  "splits": {
+    "training": "July-October 2023 and 2024",
+    "validation": "July-October 2025",
+    "held_out_test": "July-October 2026"
+  },
+  "selected_model": "Logistic price + calendar",
+  "selection": "Lowest uncalibrated validation Brier score among three candidates; no test-set model selection",
+  "threshold_rule": "Validation-only maximum F1",
+  "alert_threshold": 0.14729145461655108,
+  "train_n": 5904,
+  "validation_n": 2952,
+  "test_n": 2952,
+  "train_prevalence": 0.04081978319783198,
+  "test_brier_delta_vs_prevalence": -0.0016987144455762025,
+  "test_brier_delta_95ci": [
+    -0.0028496536614984066,
+    -0.0008962145111887396
+  ],
+  "test_brier_delta_vs_2025_prevalence": -0.000788802420473568,
+  "test_brier_delta_vs_2025_prevalence_95ci": [
+    -0.002278687933113226,
+    0.0003177537564519591
+  ],
+  "seed": 6893,
+  "features": [
+    "price_lag2",
+    "price_max_lag2",
+    "price_lag3",
+    "price_lag24",
+    "price_mean6",
+    "price_std6",
+    "price_ramp",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month"
+  ],
+  "deployment_limit": "Historical final/corrected SPPs can differ from first-published feeds. The live service archives observations separately and exposes timestamps."
+}

@@ -1,0 +1,26 @@
+{
+  "duration_seconds": 522.05,
+  "segments": [
+    33.45,
+    51.44,
+    40.12,
+    51.92,
+    69.64,
+    67.4,
+    58.65,
+    45.88,
+    63.96,
+    39.57
+  ],
+  "narration": "Recorded by the team: Kaiyi Zhu (segments 1-4), Xiangpeng Huang (5-7), Tianle Liu (8-10); loudness-normalized to -16 LUFS",
+  "slides": "Final presentation slides, one per segment except segment 9",
+  "demo": "Actual Playwright recording of localhost application (segment 9)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "video": "submission/xh2696_TexasGrid_Video.mp4",
+  "youtube": "https://youtu.be/SYfB73CdJUc",
+  "bytes": 13304750
+}

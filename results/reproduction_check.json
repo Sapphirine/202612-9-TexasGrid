@@ -1,0 +1,39 @@
+{
+  "environment": "Project .venv, independently installed from requirements.txt",
+  "numerical_tables": [
+    {
+      "file": "season_summary.csv",
+      "rows": 4
+    },
+    {
+      "file": "battery_capacity.csv",
+      "rows": 4
+    },
+    {
+      "file": "matched_comparisons.csv",
+      "rows": 9
+    },
+    {
+      "file": "matching_sensitivity.csv",
+      "rows": 6
+    },
+    {
+      "file": "forecast_metrics.csv",
+      "rows": 9
+    },
+    {
+      "file": "arbitrage_summary.csv",
+      "rows": 16
+    },
+    {
+      "file": "connectedness_summary.csv",
+      "rows": 4
+    }
+  ],
+  "prediction_rows": 2952,
+  "all_comparisons_passed": true,
+  "floating_tolerance": {
+    "tables_absolute": 1e-06,
+    "predictions_absolute": 1e-08
+  }
+}

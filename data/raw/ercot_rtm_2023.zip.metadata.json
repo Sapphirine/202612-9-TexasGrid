@@ -1,0 +1,10 @@
+{
+  "filename": "ercot_rtm_2023.zip",
+  "provider": "ERCOT",
+  "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=969805139",
+  "retrieved_utc": "2026-11-08T02:47:57.176224+00:00",
+  "http_status": 200,
+  "last_modified": null,
+  "bytes": 14000500,
+  "sha256": "e22179bf7efe1b7f6ac25f8757e97d8d11c27de3638523da4166727f5d5652cb"
+}

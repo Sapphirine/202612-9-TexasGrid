@@ -1,0 +1,45 @@
+{
+  "api_checks": [
+    {
+      "path": "/api/overview",
+      "status": 200
+    },
+    {
+      "path": "/api/series?year=2026",
+      "status": 200
+    },
+    {
+      "path": "/api/network?year=2026",
+      "status": 200
+    },
+    {
+      "path": "/api/live",
+      "status": 200
+    },
+    {
+      "path": "/api/replay?date=2026-08-28",
+      "status": 200
+    },
+    {
+      "path": "/api/replay/days",
+      "status": 200
+    },
+    {
+      "path": "/api/nodes",
+      "status": 200
+    },
+    {
+      "path": "/api/nodes/interval?timestamp=1999-01-01T00:00:00Z",
+      "status": 404
+    },
+    {
+      "path": "/api/series?year=1999",
+      "status": 422
+    }
+  ],
+  "javascript_errors": [],
+  "desktop_overflow": false,
+  "mobile_overflow": false,
+  "replay_retry_changed_rows": 0,
+  "screenshots": "results/screenshots"
+}

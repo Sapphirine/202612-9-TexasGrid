@@ -1,0 +1,149 @@
+{
+  "date_utc": "2026-12-16T06:24:56Z",
+  "purpose": "Independent re-run of the numerical study from the frozen source snapshots on a second operating system",
+  "environment": {
+    "platform": "Linux x86_64 (Ubuntu 24.04)",
+    "python": "3.11.18",
+    "install": "bash setup_mac.sh (fresh .venv from requirements.txt)",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "1.5.3",
+      "pyarrow": "23.0.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "joblib": "1.5.3",
+      "duckdb": "2.0.0",
+      "python-calamine": "0.9.1",
+      "xlrd": "2.0.2",
+      "requests": "2.32.5",
+      "fastapi": "0.162.2",
+      "uvicorn": "0.54.0",
+      "matplotlib": "3.10.8",
+      "reportlab": "5.0.1",
+      "Pillow": "12.1.1",
+      "PyMuPDF": "1.28.2"
+    }
+  },
+  "commands": [
+    "bash setup_mac.sh",
+    ".venv/bin/python run_pipeline.py",
+    ".venv/bin/python -m unittest discover -s tests"
+  ],
+  "pipeline": {
+    "status": "complete",
+    "modules": [
+      "texasgrid.etl",
+      "texasgrid.analysis",
+      "texasgrid.markets",
+      "texasgrid.evidence",
+      "texasgrid.figures"
+    ],
+    "wall_clock_seconds": 145.5,
+    "source_checksums": "all verified"
+  },
+  "unit_tests": {
+    "run": 33,
+    "failures": 0
+  },
+  "comparison_with_committed_results": {
+    "unchanged_files_not_written_by_the_pipeline": [
+      "api_latency.csv",
+      "course_requirement_mapping.json",
+      "demo_checks.json",
+      "evidence_evaluation.json",
+      "evidence_evaluation_summary.json",
+      "latest_live_fetch.json",
+      "option_checks.json",
+      "package_versions.json",
+      "reproduction_check.json",
+      "screenshots/evidence.png",
+      "screenshots/live.png",
+      "screenshots/mobile.png",
+      "screenshots/network.png",
+      "screenshots/overview.png",
+      "screenshots/replay.png",
+      "submission_checks.json",
+      "video_build.json"
+    ],
+    "note_on_unchanged_files": "run_pipeline.py does not write these files (they come from tools/ or from the evidence evaluation), so being unchanged is not evidence of reproduction.",
+    "identical_values_rtol_1e-9": [
+      "arbitrage_daily.csv",
+      "arbitrage_summary.csv",
+      "battery_capacity.csv",
+      "connectedness_2023.csv",
+      "connectedness_2024.csv",
+      "connectedness_2025.csv",
+      "connectedness_2026.csv",
+      "connectedness_summary.csv",
+      "hourly_profiles.csv",
+      "matched_comparisons.csv",
+      "matching_sensitivity.csv",
+      "monthly_summary.csv",
+      "season_summary.csv",
+      "forecast_metrics.csv (all columns except fit_seconds)",
+      "test_predictions.parquet (values; label stored as int64 instead of int32)"
+    ],
+    "differences": [
+      "Wall-clock timings: forecast_metrics.csv fit_seconds, query_benchmark.csv seconds, and the benchmark sentence in evidence_corpus.json",
+      "runtime_environment.json and pipeline_status.json describe the machine and the run",
+      "risk_model.joblib: same model and features; parameters agree within 2.5e-13 in absolute terms (see risk_model_comparison)",
+      "Figures: same content; rasterised text differs slightly between Windows and Linux fonts, and the benchmark figure shows the new timings"
+    ]
+  },
+  "conclusion": "All research tables and test-set predictions were reproduced; only timings and floating-point rounding (at most 2.5e-13 in the fitted model) differ.",
+  "benchmark_on_rerun_machine": {
+    "machine": "4-core Intel Xeon cloud container, 2.1 GHz",
+    "runs": [
+      {
+        "engine": "DuckDB",
+        "repeat": 1,
+        "seconds": 0.0366349780001655,
+        "rows": 3091108
+      },
+      {
+        "engine": "pandas",
+        "repeat": 1,
+        "seconds": 0.6835856200000308,
+        "rows": 3091108
+      },
+      {
+        "engine": "pandas",
+        "repeat": 2,
+        "seconds": 0.6815727650000554,
+        "rows": 3091108
+      },
+      {
+        "engine": "DuckDB",
+        "repeat": 2,
+        "seconds": 0.0308292810000239,
+        "rows": 3091108
+      },
+      {
+        "engine": "DuckDB",
+        "repeat": 3,
+        "seconds": 0.0292520680000052,
+        "rows": 3091108
+      },
+      {
+        "engine": "pandas",
+        "repeat": 3,
+        "seconds": 0.7548315569997612,
+        "rows": 3091108
+      }
+    ],
+    "duckdb_median_seconds": 0.0308292810000239,
+    "pandas_median_seconds": 0.6835856200000308,
+    "note": "The committed results/query_benchmark.csv holds the laptop run; these are the re-run timings."
+  },
+  "risk_model_comparison": {
+    "selected_model_same": true,
+    "feature_columns_same": true,
+    "max_abs_diff_scaler_mean": 4.238276396506535e-14,
+    "max_abs_diff_scaler_scale": 1.7430501486614958e-14,
+    "max_abs_diff_coefficients": 2.4963364708696645e-13,
+    "max_abs_diff_intercept": 2.1760371282653068e-13,
+    "alert_threshold_committed": 0.14729145461655108,
+    "alert_threshold_rerun": 0.14729145461656537
+  }
+}

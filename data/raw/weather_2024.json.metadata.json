@@ -1,0 +1,10 @@
+{
+  "filename": "weather_2024.json",
+  "provider": "Open-Meteo",
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.76%2C32.78%2C30.27&longitude=-95.37%2C-96.80%2C-97.74&start_date=2024-07-01&end_date=2024-11-01&hourly=temperature_2m&timezone=UTC&models=era5",
+  "retrieved_utc": "2026-11-08T02:51:10.514686+00:00",
+  "http_status": 200,
+  "last_modified": null,
+  "bytes": 215079,
+  "sha256": "bb84df1cf0f48e5828b6f33d1c2b54d61d38fa48e59518af6aefd9e75b99a7d2"
+}

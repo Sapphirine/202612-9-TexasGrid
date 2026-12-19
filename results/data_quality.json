@@ -1,0 +1,142 @@
+{
+  "price_sources": [
+    {
+      "year": 2023,
+      "etl_version": 2,
+      "source_sha256": "e22179bf7efe1b7f6ac25f8757e97d8d11c27de3638523da4166727f5d5652cb",
+      "rows": 805920,
+      "input_rows": 805920,
+      "duplicate_rows_removed": 0,
+      "invalid_rows_removed": 0,
+      "settlement_points": [
+        "HB_BUSAVG",
+        "HB_HOUSTON",
+        "HB_HUBAVG",
+        "HB_NORTH",
+        "HB_PAN",
+        "HB_SOUTH",
+        "HB_WEST",
+        "LZ_AEN",
+        "LZ_CPS",
+        "LZ_HOUSTON",
+        "LZ_LCRA",
+        "LZ_NORTH",
+        "LZ_RAYBN",
+        "LZ_SOUTH",
+        "LZ_WEST"
+      ],
+      "seconds": 8.188,
+      "parquet_bytes": 1922226
+    },
+    {
+      "year": 2024,
+      "etl_version": 2,
+      "source_sha256": "cffa1d6011ca8272af9ba3ba0d0afa397d728ea4ce8d05abe96fe3fe6662adac",
+      "rows": 808128,
+      "input_rows": 808128,
+      "duplicate_rows_removed": 0,
+      "invalid_rows_removed": 0,
+      "settlement_points": [
+        "HB_BUSAVG",
+        "HB_HOUSTON",
+        "HB_HUBAVG",
+        "HB_NORTH",
+        "HB_PAN",
+        "HB_SOUTH",
+        "HB_WEST",
+        "LZ_AEN",
+        "LZ_CPS",
+        "LZ_HOUSTON",
+        "LZ_LCRA",
+        "LZ_NORTH",
+        "LZ_RAYBN",
+        "LZ_SOUTH",
+        "LZ_WEST"
+      ],
+      "seconds": 8.151,
+      "parquet_bytes": 1978783
+    },
+    {
+      "year": 2025,
+      "etl_version": 2,
+      "source_sha256": "522a26678575b93bbc7e2c040760eead52c4aae484e0f353c603d5b1a0378faa",
+      "rows": 805920,
+      "input_rows": 805920,
+      "duplicate_rows_removed": 0,
+      "invalid_rows_removed": 0,
+      "settlement_points": [
+        "HB_BUSAVG",
+        "HB_HOUSTON",
+        "HB_HUBAVG",
+        "HB_NORTH",
+        "HB_PAN",
+        "HB_SOUTH",
+        "HB_WEST",
+        "LZ_AEN",
+        "LZ_CPS",
+        "LZ_HOUSTON",
+        "LZ_LCRA",
+        "LZ_NORTH",
+        "LZ_RAYBN",
+        "LZ_SOUTH",
+        "LZ_WEST"
+      ],
+      "seconds": 8.095,
+      "parquet_bytes": 2107772
+    },
+    {
+      "year": 2026,
+      "etl_version": 2,
+      "source_sha256": "31aa7d9e1721ce07c8ba184e93ce7b3e9ee5a2b02a9e71e075c9c60f3f4e71d4",
+      "rows": 671140,
+      "input_rows": 671140,
+      "duplicate_rows_removed": 0,
+      "invalid_rows_removed": 0,
+      "settlement_points": [
+        "HB_BUSAVG",
+        "HB_HOUSTON",
+        "HB_HUBAVG",
+        "HB_NORTH",
+        "HB_PAN",
+        "HB_SOUTH",
+        "HB_WEST",
+        "LZ_AEN",
+        "LZ_CPS",
+        "LZ_HOUSTON",
+        "LZ_LCRA",
+        "LZ_NORTH",
+        "LZ_RAYBN",
+        "LZ_SOUTH",
+        "LZ_WEST"
+      ],
+      "seconds": 6.687,
+      "parquet_bytes": 1674268
+    }
+  ],
+  "total_price_rows": 3091108,
+  "eia_input_rows": 996105,
+  "study_hours": 11808,
+  "expected_study_hours": 11808,
+  "by_year": {
+    "2023": 2952,
+    "2024": 2952,
+    "2025": 2952,
+    "2026": 2952
+  },
+  "missing_join_columns": {
+    "demand_mw": 0,
+    "net_load_mw": 0,
+    "temperature_c": 0,
+    "henry_hub_usd_mmbtu": 0
+  },
+  "incomplete_price_hours": 0,
+  "battery_dispatch_missing_by_year": {
+    "2023": 2952,
+    "2024": 2736,
+    "2025": 0,
+    "2026": 0
+  },
+  "elapsed_seconds": 23.733,
+  "time_convention": "All timestamps are UTC interval starts. ERCOT HE1/Q1 starts 00:00 local. EIA hour-ending timestamps are reduced by one hour. Weather is UTC interval-start.",
+  "fuel_schema": "Sum the available raw solar/wind subcategories. EIA battery dispatch is missing before the reporting schema introduces it. Missing dispatch is retained as missing."
+}

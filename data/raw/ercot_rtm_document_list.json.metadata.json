@@ -1,0 +1,10 @@
+{
+  "filename": "ercot_rtm_document_list.json",
+  "provider": "ERCOT",
+  "url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13061",
+  "retrieved_utc": "2026-11-08T02:47:56.094488+00:00",
+  "http_status": 200,
+  "last_modified": null,
+  "bytes": 7813,
+  "sha256": "4c45e00f54252219b4dcf07542506fbb3f0cddcb6337fd2f2834b9716998c686"
+}

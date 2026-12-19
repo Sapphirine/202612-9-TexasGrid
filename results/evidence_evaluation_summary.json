@@ -1,0 +1,14 @@
+{
+  "questions": 30,
+  "answerable": 26,
+  "unanswerable": 4,
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "abstained_on_unanswerable": 4,
+  "local_llm_cases": 8,
+  "accepted_generations": 3,
+  "guarded_extracts": 5,
+  "median_llm_seconds": 0.6804496999998264,
+  "scope": "Hand-authored questions about eight archived evidence chunks. Retrieval recall and numeric/citation guard outcomes are measured. Semantic faithfulness is not established by this guard alone.",
+  "corpus_sha256": "2abbb60d4a6d573fcd7e1c52d3011dcc4ae8acc59d01f06a2845a9b8559ac972"
+}

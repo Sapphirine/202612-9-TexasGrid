@@ -1,0 +1,19 @@
+# LaTeX by-products and PNG previews. tools/build_report.py compiles into build/;
+# the patterns below also catch a manual pdflatex run inside report/.
+build/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.run.xml
+*.bcf
+
+# The compiled paper; the submission copy is submission/xh2696_TexasGrid_Report.pdf.
+/TexasGrid_IEEE.pdf

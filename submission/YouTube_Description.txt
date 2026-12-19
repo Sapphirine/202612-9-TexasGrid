@@ -1,0 +1,16 @@
+TexasGrid - Electricity Price Spikes During Battery Expansion
+
+Kaiyi Zhu (kz2588) | Xiangpeng Huang (xh2696) | Tianle Liu (tl3445)
+EECS E6893 Big Data Analytics, Columbia University, Fall 2026
+
+An empirical ERCOT study with 3.09 million price records, 11,808 seasonal hours, constrained storage dispatch, temporal risk forecasting, a directed price network, live ingestion and historical replay.
+
+Core data cover July-October 2023-2026. The data cutoff is October 31, 2026. Public data sources include ERCOT, the U.S. EIA and Open-Meteo ERA5 reanalysis. The local evidence assistant uses Qwen2.5-1.5B Instruct.
+
+The three team members recorded the English narration over an actual browser capture of the implemented application. Code, experimental tables, source manifests, transcript and subtitles accompany the project submission.
+
+Data sources
+https://www.ercot.com/mktinfo/prices
+https://www.eia.gov/electricity/930-content/about.html
+https://www.eia.gov/electricity/data/eia860m/
+https://open-meteo.com/en/docs/historical-weather-api

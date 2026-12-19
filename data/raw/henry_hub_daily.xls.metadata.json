@@ -1,0 +1,10 @@
+{
+  "filename": "henry_hub_daily.xls",
+  "provider": "EIA",
+  "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls",
+  "retrieved_utc": "2026-11-08T02:48:16.884345+00:00",
+  "http_status": 200,
+  "last_modified": "Wed, 04 Nov 2026 14:51:40 GMT",
+  "bytes": 295936,
+  "sha256": "de1a4694257b3a8acc161087c268111d908b974b8963c122323fa6ba002c750b"
+}

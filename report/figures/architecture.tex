@@ -1,0 +1,122 @@
+% TexasGrid system architecture, drawn for a full-width figure* (\textwidth = 516pt).
+% Counts are macros from generated/numbers.tex, which the paper loads first.
+% Needs TikZ with the arrows.meta, positioning, fit, backgrounds and calc libraries.
+% Use:  \begin{figure*}[!t]\centering\input{figures/architecture.tex}\caption{...}\end{figure*}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\scriptsize,
+  >={Stealth[length=3.6pt,width=3.2pt]},
+  lane/.style={draw=black!55, line width=.4pt, rounded corners=2.5pt, fill=black!3},
+  lanetitle/.style={anchor=west, fill=white, draw=black!55, line width=.4pt, rounded corners=1.5pt,
+    inner xsep=2.5pt, inner ysep=1.5pt, font=\sffamily\footnotesize\bfseries},
+  box/.style 2 args={draw=black, line width=.55pt, fill=white, rounded corners=1.2pt, align=center,
+    anchor=north west, inner xsep=1.5pt, inner ysep=1.5pt, text width={#1cm-3pt}, minimum height=#2cm},
+  src/.style 2 args={box={#1}{#2}, dash pattern=on 2.2pt off 1.3pt},
+  store/.style 2 args={box={#1}{#2}, fill=black!13},
+  group/.style 2 args={draw=black!60, line width=.4pt, rounded corners=1.5pt, anchor=north west,
+    inner sep=0pt, minimum width=#1cm, minimum height=#2cm},
+  tab/.style={draw=black!70, line width=.4pt, fill=white, align=center, anchor=north west,
+    inner sep=1pt, text width={1.18cm-2pt}, minimum height=.62cm},
+  flow/.style={->, line width=.55pt},
+  both/.style={<->, line width=.55pt},
+  ctrl/.style={->, line width=.55pt, dash pattern=on 2.5pt off 1.5pt},
+  lbl/.style={font=\sffamily\scriptsize, align=center, inner sep=1pt},
+]
+\def\ttl#1{{\footnotesize\bfseries #1}\\}
+\def\fn#1{\textit{#1}}
+
+% ================================================================ lanes
+\draw[lane] (0,5.55) rectangle (17.9,8.65);
+\draw[lane] (0,3.10) rectangle (17.9,5.04);
+\draw[lane] (0,0)    rectangle (17.9,2.60);
+\node[lanetitle] at (0.25,8.65) {Batch research path\enspace\mdseries\scriptsize
+  \fn{run\_pipeline.py} verifies \SourceSnapshots{} SHA-256 sums, then runs
+  etl $\rightarrow$ analysis $\rightarrow$ markets $\rightarrow$ evidence $\rightarrow$ figures};
+\node[lanetitle] at (0.25,5.04) {Serving\enspace\mdseries\scriptsize local only, 127.0.0.1};
+\node[lanetitle] at (0.25,2.60) {Live ingestion path\enspace\mdseries\scriptsize ERCOT node prices};
+
+% ================================================================ batch research path
+\node[src={2.75}{2.12}, anchor=west] (srcs) at (0.18,7.045) {\ttl{Public sources}
+  ERCOT real-time hub\\ and load-zone prices\\ EIA-930 balances\\ EIA-860M inventories\\ ERA5 via Open-Meteo\\ EIA Henry Hub gas};
+\node[box={2.35}{0.99}]   (down) at (3.95,8.40) {\ttl{Downloader}
+  \fn{download.py}\\ SHA-256 manifest};
+\node[box={2.35}{1.27}]   (etl)  at (3.95,6.96) {\ttl{ETL + validation}
+  \fn{etl.py}\\ UTC interval starts\\ dedupe, join checks};
+\node[store={2.25}{2.71}] (lake) at (7.32,8.40) {\ttl{Parquet lake}
+  \fn{data/processed}\\ \PriceRowsMillion\,M price rows\\ \StudyHours{} study hours\\ DuckDB queries};
+\node[group={4.26}{2.71}] (rsch) at (10.59,8.40) {};
+\node[anchor=north, font=\sffamily\footnotesize\bfseries, inner sep=0pt] at ([yshift=-3pt]rsch.north) {Research modules};
+\node[box={2.0}{0.99}] (ana) at (10.67,7.97) {\ttl{\fn{analysis.py}} tail comparison\\ risk forecasting};
+\node[box={2.0}{0.99}] (mkt) at (12.77,7.97) {\ttl{\fn{markets.py}} storage LP/MILP\\ VAR network};
+\node[box={2.0}{0.99}] (evi) at (10.67,6.88) {\ttl{\fn{evidence.py}} evidence corpus\\ \EvidenceChunks{} cited chunks};
+\node[box={2.0}{0.99}] (fig) at (12.77,6.88) {\ttl{\fn{figures.py}} static figures\\ PNG + SVG};
+\node[store={1.85}{2.71}] (res)  at (15.87,8.40) {\ttl{Results}
+  \fn{results/}\\ tables, model\\ corpus, figures\\ quality report\\ pipeline status};
+
+\draw[flow] (srcs.east |- down.west) -- node[lbl, above] {HTTPS} (down.west);
+\draw[flow] (down.south) -- node[lbl, right] {\SourceSnapshots{} files} (etl.north);
+\draw[flow] (etl.east) -- node[lbl, above] {Parquet} (etl.east -| lake.west);
+\draw[flow] (lake.east) -- node[lbl, above] {hourly,\\15-min} (lake.east -| rsch.west);
+\draw[flow] (rsch.east) -- node[lbl, above] {tables,\\model} (rsch.east -| res.west);
+
+% ================================================================ serving
+\node[box={7.72}{1.55}] (dash) at (0.18,4.79) {};
+\node[anchor=north west, align=left, inner sep=0pt] at ([xshift=4pt,yshift=-3.5pt]dash.north west)
+  {{\footnotesize\bfseries Browser dashboard}\enspace\fn{web/index.html}, plain JavaScript and SVG};
+\foreach \i/\v in {0/{Historical\\evidence},1/{Event\\replay},2/{Node\\prices},
+                   3/{Live\\monitor},4/{Price\\network},5/{Evidence\\assistant}}
+  \node[tab] at (0.32+\i*1.26,4.10) {\v};
+\node[box={4.75}{1.55}] (api) at (8.9,4.79) {\ttl{FastAPI service}
+  \fn{app.py}, uvicorn on port 8765\\ JSON API, static figures\\ HTTP 503 until pipeline completes};
+\node[box={3.05}{1.55}] (ask) at (14.67,4.79) {\ttl{Evidence assistant}
+  TF-IDF retrieval, top \EvidenceRetrievedChunks\\ Qwen2.5-1.5B (llama.cpp)\\ citation + number guards\\ else cited extract};
+
+\draw[both] (dash.east |- api.west) -- node[lbl, above] {HTTP\\JSON} (api.west);
+\draw[both] (api.east) -- node[lbl, above] {/api/ask} (ask.west);
+
+% ================================================================ live ingestion path
+\node[src={3.2}{1.27}]   (mis)  at (0.18,2.36) {\ttl{ERCOT MIS}
+  NP6-905-CD, every 15 min\\ posted $\approx$2 min later\\ listed $\approx$7 days};
+\node[src={3.2}{0.71}]   (papi) at (0.18,0.84) {\ttl{ERCOT Public API}
+  archive, account + key};
+\node[box={2.8}{1.27}]   (poll) at (4.365,2.36) {\ttl{Poller / capture}
+  \fn{stream.py}, \fn{nodes.py}\\ $\le$1 poll/min, or all listed\\ complete ZIPs only};
+\node[box={2.8}{0.71}]   (back) at (4.365,0.84) {\ttl{Backfill tool}
+  \fn{backfill\_node\_archive.py}};
+\node[store={2.1}{2.23}] (raw)  at (8.15,2.36) {\ttl{Raw report\\archive}
+  \fn{data/raw/live/}\\ \fn{docId.zip}\\ \NodeReports{} reports\\ none deleted};
+\node[store={2.8}{1.27}] (sql)  at (11.235,2.36) {\ttl{SQLite store}
+  \fn{stream.sqlite} (WAL)\\ idempotent upserts\\ live + replay modes};
+\node[box={2.8}{0.71}]   (exp)  at (11.235,0.84) {\ttl{Node export}
+  \fn{nodes.py}: manifest, lock};
+\node[store={2.7}{2.23}] (npq)  at (15.02,2.36) {\ttl{Daily node Parquet}
+  \fn{nodes\_day.parquet}\\ \NodeSpanShort\\ \NodeArchiveRowsMillion\,M rows};
+
+\draw[flow] (mis.east) -- node[lbl, above] {ZIPs} (poll.west);
+\draw[flow] (papi.east) -- node[lbl, above] {ZIPs} (back.west);
+\draw[flow] (poll.east) -- node[lbl, above] {ZIPs} (poll.east -| raw.west);
+\draw[flow] (back.east) -- node[lbl, above] {\NodeBackfilledReports\\ZIPs} (back.east -| raw.west);
+\draw[flow] (raw.east |- sql.west) -- node[lbl, above] {polled\\rows} (sql.west);
+\draw[flow] (raw.east |- exp.west) -- node[lbl, above] {reports} (exp.west);
+\draw[flow] (exp.east) -- node[lbl, above] {days} (exp.east -| npq.west);
+
+% ================================================================ flows between lanes
+\draw[flow] (9.25,5.69) -- node[lbl, right, pos=.32] {hourly + 15-min prices} (9.25,4.79);
+\draw[flow] (16.1,5.69) |- (13.3,5.18) node[lbl, above, pos=.75] {tables, model, status} -- (13.3,4.79);
+\draw[flow] (17.3,5.69) -- node[lbl, left, pos=.32] {corpus} (17.3,4.79);
+\draw[both] (12.635,2.36) -- node[lbl, left, pos=.55] {live / replay rows} (12.635,3.24);
+\draw[flow] (15.4,2.36) |- (13.35,2.74) node[lbl, above, pos=.75] {node prices} -- (13.35,3.24);
+\draw[ctrl] (9.2,3.24) |- (6.6,2.74) node[lbl, above, pos=.75] {refresh: latest 4} -- (6.6,2.36);
+
+% ================================================================ legend
+\begin{scope}[shift={(0.18,-0.33)}]
+  \node[src={0.5}{0.26}, anchor=west] (l1) at (0,0) {};
+  \node[anchor=west] at (l1.east) {\,external source};
+  \node[box={0.5}{0.26}, anchor=west] (l2) at (2.65,0) {};
+  \node[anchor=west] at (l2.east) {\,code module};
+  \node[store={0.5}{0.26}, anchor=west] (l3) at (5.0,0) {};
+  \node[anchor=west] at (l3.east) {\,stored data};
+  \draw[flow] (7.25,0) -- (7.95,0) node[anchor=west] {\,data flow, labeled with what moves};
+  \draw[ctrl] (12.05,0) -- (12.75,0) node[anchor=west] {\,trigger};
+\end{scope}
+\end{tikzpicture}%

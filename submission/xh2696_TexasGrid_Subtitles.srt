@@ -1,0 +1,398 @@
+1
+00:00:00,250 --> 00:00:06,250
+This project is TexasGrid, a study of
+electricity price spikes during battery
+
+2
+00:00:06,250 --> 00:00:12,250
+expansion in ERCOT. The questions are how
+extreme price exposure and storage
+
+3
+00:00:12,250 --> 00:00:18,250
+energy opportunities changed, and whether a
+small model can identify elevated risk
+
+4
+00:00:18,250 --> 00:00:24,250
+before an operating hour. The project combines a
+reproducible empirical study with
+
+5
+00:00:24,250 --> 00:00:30,250
+a working local monitoring application. The
+evidence covers July through October in
+
+6
+00:00:30,250 --> 00:00:32,750
+twenty twenty-three through twenty twenty-six.
+
+7
+00:00:33,700 --> 00:00:40,827
+The price lake contains just over three million
+settlement records from official
+
+8
+00:00:40,827 --> 00:00:47,953
+ERCOT files. EIA provides hourly electricity
+balances and four independent September
+generator
+
+9
+00:00:47,953 --> 00:00:55,080
+inventories. ERA five weather supplies a fixed
+three-city temperature proxy. After converting
+
+10
+00:00:55,080 --> 00:01:02,206
+all measurements to UTC interval starts, the
+seasonal panel contains eleven thousand
+
+11
+00:01:02,206 --> 00:01:09,333
+eight hundred eight hours. Demand, residual
+demand and temperature match every hour.
+
+12
+00:01:09,333 --> 00:01:16,460
+Older battery dispatch remains missing under the
+earlier reporting schema. We retain
+
+13
+00:01:16,460 --> 00:01:23,586
+the distinction between load-zone price types,
+which would otherwise look like duplicate
+
+14
+00:01:23,586 --> 00:01:24,180
+records.
+
+15
+00:01:25,140 --> 00:01:30,734
+The raw seasonal comparison shows a large change
+in price tails. An
+
+16
+00:01:30,734 --> 00:01:36,329
+hourly spike means that at least one fifteen-
+minute hub-average price reaches five
+
+17
+00:01:36,329 --> 00:01:41,923
+hundred dollars per megawatt hour. There are one
+hundred twenty-eight such hours
+
+18
+00:01:41,923 --> 00:01:47,517
+in twenty twenty-three, and three in twenty
+twenty-six. Over the same period,
+
+19
+00:01:47,517 --> 00:01:53,111
+September battery nameplate capacity rises from
+about three point two to nineteen
+
+20
+00:01:53,111 --> 00:01:58,706
+point two gigawatts in the historical EIA
+vintages. These two patterns motivate
+
+21
+00:01:58,706 --> 00:02:04,300
+the analysis. Other changes in the market also
+need to be considered.
+
+22
+00:02:05,260 --> 00:02:11,767
+The conditional comparison matches residual-
+demand quintile, temperature bin, local hour
+block and
+
+23
+00:02:11,767 --> 00:02:18,274
+calendar month. Residual demand equals demand
+minus wind and solar. Weights follow
+
+24
+00:02:18,274 --> 00:02:24,780
+the twenty twenty-three observations in cells
+shared by both years. For twenty
+
+25
+00:02:24,780 --> 00:02:31,287
+twenty-six, common support retains about eighty-
+three percent of that year's hours. The
+
+26
+00:02:31,287 --> 00:02:37,794
+matched five-hundred-dollar spike frequency is
+lower by four point six eight five
+
+27
+00:02:37,794 --> 00:02:44,301
+percentage points. Three hundred resamples of
+local days provide the confidence interval.
+
+28
+00:02:44,301 --> 00:02:50,808
+The pre-reform twenty twenty-four and twenty
+twenty-five comparisons also show smaller tails.
+
+29
+00:02:50,808 --> 00:02:56,230
+Market reform and other omitted conditions still
+limit battery attribution.
+
+30
+00:02:57,180 --> 00:03:05,948
+The storage experiment uses a one-megawatt, two-
+megawatt-hour battery with eighty-five percent
+round-trip
+
+31
+00:03:05,948 --> 00:03:14,715
+efficiency. State of charge starts and ends
+empty each day. A linear
+
+32
+00:03:14,715 --> 00:03:23,483
+program finds the within-day perfect-foresight
+schedule. Any simultaneous charging and
+discharging triggers
+
+33
+00:03:23,483 --> 00:03:32,251
+a mixed-integer operating-mode correction. We
+solve nineteen hundred sixty-eight daily cases,
+including
+
+34
+00:03:32,251 --> 00:03:41,018
+the duration and location comparisons. At the
+hub average, the two-hour foresight
+
+35
+00:03:41,018 --> 00:03:49,786
+margin falls from about eleven hundred sixty
+dollars to one hundred twenty
+
+36
+00:03:49,786 --> 00:03:58,554
+dollars per megawatt-day. A feasible fixed-clock
+policy also earns much less. These
+
+37
+00:03:58,554 --> 00:04:05,860
+are energy margins before capital, degradation
+and other revenue categories.
+
+38
+00:04:06,820 --> 00:04:14,794
+For forecasting, the event threshold is two
+hundred dollars per megawatt hour.
+
+39
+00:04:14,794 --> 00:04:22,768
+Training uses twenty twenty-three and twenty
+twenty-four, model selection uses twenty twenty-
+five,
+
+40
+00:04:22,768 --> 00:04:30,742
+and temporal testing uses twenty twenty-six.
+Features are lagged prices and known
+
+41
+00:04:30,742 --> 00:04:38,716
+calendar information. The most recent prices end
+at least one hour before
+
+42
+00:04:38,716 --> 00:04:46,690
+the target starts. Validation selects logistic
+regression over boosting. Test average precision
+
+43
+00:04:46,690 --> 00:04:54,664
+is about zero point two five five. At the
+validation-selected threshold, thirteen
+
+44
+00:04:54,664 --> 00:05:02,638
+alerts contain six true events, with seven false
+alarms. Twenty-five events are
+
+45
+00:05:02,638 --> 00:05:10,612
+missed. Brier loss improves modestly over the
+recent-year event-frequency baseline, but its
+
+46
+00:05:10,612 --> 00:05:13,270
+day-bootstrap interval includes zero.
+
+47
+00:05:14,220 --> 00:05:22,768
+The network uses fifteen hubs and zones. An
+order-two vector autoregression models
+
+48
+00:05:22,768 --> 00:05:31,316
+changes in transformed hourly prices. A twenty-
+four-hour generalized forecast-error
+decomposition gives directed
+
+49
+00:05:31,316 --> 00:05:39,864
+variance shares. An arrow runs from a shock
+source to its receiver.
+
+50
+00:05:39,864 --> 00:05:48,413
+Total connectedness falls from about ninety-two
+point eight percent to ninety point
+
+51
+00:05:48,413 --> 00:05:56,961
+nine percent. It remains high because the
+locations share market shocks, and
+
+52
+00:05:56,961 --> 00:06:05,509
+some hub averages share their underlying inputs.
+The graph describes predictive price
+
+53
+00:06:05,509 --> 00:06:11,920
+relationships. Physical transmission and causal
+origin require other evidence.
+
+54
+00:06:12,870 --> 00:06:18,794
+The system stores official snapshots with
+checksums, normalizes spreadsheets and balance
+files
+
+55
+00:06:18,794 --> 00:06:24,717
+into Parquet, and saves every experiment table.
+DuckDB scans the lake under
+
+56
+00:06:24,717 --> 00:06:30,641
+a one-gigabyte memory setting. On the measured
+group-by workload, its median time
+
+57
+00:06:30,641 --> 00:06:36,564
+is about zero point zero four seconds, compared
+with zero point seven
+
+58
+00:06:36,564 --> 00:06:42,488
+one seconds for pandas. The live branch commits
+whole reports to SQLite.
+
+59
+00:06:42,488 --> 00:06:48,411
+Its key includes observation mode, timestamp,
+point and type. Identical retries change
+
+60
+00:06:48,411 --> 00:06:54,335
+no observations, while revised prices update
+their provenance. FastAPI serves the local
+
+61
+00:06:54,335 --> 00:06:57,790
+dashboard, the graph and the evidence assistant.
+
+62
+00:06:58,750 --> 00:07:04,476
+Here is the running application. The historical
+view shows the selected season
+
+63
+00:07:04,476 --> 00:07:10,202
+and actual price extremes. Event replay uses the
+largest twenty twenty-six spike
+
+64
+00:07:10,202 --> 00:07:15,928
+day in the archived study. The playback moves
+through its settlement intervals
+
+65
+00:07:15,928 --> 00:07:21,653
+and displays the forecast made for each target
+hour. The persistence check
+
+66
+00:07:21,653 --> 00:07:27,379
+ingests the same event twice. The retry changes
+zero observations. The live
+
+67
+00:07:27,379 --> 00:07:33,105
+view shows the latest stored public-feed
+timestamp and its age. Since this
+
+68
+00:07:33,105 --> 00:07:38,831
+capture is in November, the service explains the
+seasonal forecast boundary. The
+
+69
+00:07:38,831 --> 00:07:44,557
+price-network view displays the two largest
+incoming shares per node. Finally, the
+
+70
+00:07:44,557 --> 00:07:50,283
+evidence assistant answers whether the study can
+prove a battery-only causal effect.
+
+71
+00:07:50,283 --> 00:07:56,008
+It retrieves the archived interpretation and
+provides its evidence identifier. All of
+
+72
+00:07:56,008 --> 00:08:00,780
+these screens use the implemented application
+and saved research outputs.
+
+73
+00:08:02,710 --> 00:08:09,058
+The study documents a substantial decline in
+conditional price tails and storage
+
+74
+00:08:09,058 --> 00:08:15,407
+energy opportunities after twenty twenty-three.
+The risk model ranks some future events,
+
+75
+00:08:15,407 --> 00:08:21,755
+with limited recall at its selected operating
+threshold. The system makes its
+
+76
+00:08:21,755 --> 00:08:28,104
+source data, temporal boundaries and uncertainty
+inspectable. The next research steps add
+
+77
+00:08:28,104 --> 00:08:34,452
+reserve and outage controls, monthly fleet
+vintages, ancillary-service revenues and longer
+testing
+
+78
+00:08:34,452 --> 00:08:40,801
+periods. The report, code, data snapshot and
+demonstration are included with the
+
+79
+00:08:40,801 --> 00:08:41,330
+project.

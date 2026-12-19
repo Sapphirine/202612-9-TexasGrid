@@ -1,0 +1,10 @@
+{
+  "filename": "weather_2025.json",
+  "provider": "Open-Meteo",
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.76%2C32.78%2C30.27&longitude=-95.37%2C-96.80%2C-97.74&start_date=2025-07-01&end_date=2025-11-01&hourly=temperature_2m&timezone=UTC&models=era5",
+  "retrieved_utc": "2026-11-08T02:51:11.466171+00:00",
+  "http_status": 200,
+  "last_modified": null,
+  "bytes": 215047,
+  "sha256": "48d40010f079125179b27b43a09c409adb20efaa5ed9c706b31dd9ececeb9f59"
+}

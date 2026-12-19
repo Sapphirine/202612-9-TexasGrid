@@ -1,0 +1,30 @@
+{
+  "xh2696_TexasGrid_Report.pdf": {
+    "pages": 9,
+    "sha256": "6795937d0a8f162c1e81fe0c83f8320f8f6155874de93e366b92d7b14f24bb00"
+  },
+  "xh2696_TexasGrid_Proposal.pdf": {
+    "pages": 6,
+    "sha256": "50948cb4733e00b7d74d95a1f2019e8ce343aabc7ad3660a85e44ed948fdb3b3"
+  },
+  "xh2696_TexasGrid_Presentation.pdf": {
+    "pages": 10,
+    "sha256": "04cc6d5fa3c0bab93ee5c360316688180c47cb3be0892135baa1b1284a4b5e84"
+  },
+  "frozen_sources_verified": 17,
+  "isolated_reproduction": "passed",
+  "scientific_regressions": 6,
+  "read_api_40_requests": {
+    "concurrency": 4,
+    "errors": 0,
+    "median_ms": 81.02859999962675,
+    "p95_ms": 181.1945699996609
+  },
+  "video": {
+    "duration_seconds": 522.051333,
+    "bytes": 13304750,
+    "video": "H.264 1280x720",
+    "audio": "AAC",
+    "subtitles": "Embedded English"
+  }
+}

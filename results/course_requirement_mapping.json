@@ -1,0 +1,69 @@
+{
+  "requirements_snapshot": "Public Fall 2026 lecture materials collected 2026-11-06",
+  "author_names": [
+    {
+      "name": "Kaiyi Zhu",
+      "uni": "kz2588"
+    },
+    {
+      "name": "Xiangpeng Huang",
+      "uni": "xh2696"
+    },
+    {
+      "name": "Tianle Liu",
+      "uni": "tl3445"
+    }
+  ],
+  "proposal": {
+    "file": "submission/xh2696_TexasGrid_Proposal.pdf",
+    "pages": 6,
+    "rubric_pages": {
+      "Title": 1,
+      "Goal": 2,
+      "Data_3Vs": 3,
+      "Methods": 4,
+      "System": 5,
+      "Schedule_and_owner": 6
+    },
+    "speaker_script": "submission/xh2696_TexasGrid_Proposal_Script.md",
+    "source": "Lecture 5 PDF pp.82,92 and Lecture 9 p.2"
+  },
+  "report": {
+    "file": "submission/xh2696_TexasGrid_Report.pdf",
+    "pages": 9,
+    "source": "Lecture 11 p.3 (Fall 2026): IEEE double column, fewer than 10 pages; Lecture 5 PDF p.93 and Lecture 1 p.30",
+    "page_limit": "At most 9 pages in total, counting the Contributions section, references and any appendix (no word limit)",
+    "rubric": {
+      "Introduction_5_percent": "Section I",
+      "Related_Work_5_percent": "Section II",
+      "Data_10_percent": "Section III (sources, volume/velocity/variety, alignment and quality control, new nodal archive)",
+      "Methods_25_percent": "Section IV",
+      "Experiments_20_percent": "Section V",
+      "System_Overview_25_percent": "Section VI and the runnable application",
+      "Conclusion_5_percent": "Section VII",
+      "Contributions_and_AI_use": "Section VIII",
+      "Writing_and_Formatting_5_percent": "Full report"
+    },
+    "format": "IEEE conference template (IEEEtran), double column, LaTeX source in report/, built by tools/build_report.py"
+  },
+  "workshop": {
+    "date": "2026-12-11",
+    "oral_material": "submission/xh2696_TexasGrid_Presentation.pdf",
+    "demo": "Four dashboard views (Historical evidence, Event replay, Node prices, Live monitor); see submission/xh2696_TexasGrid_Demo_Script.md",
+    "personal_action": "Student delivers the oral presentation and demonstration"
+  },
+  "final_materials": {
+    "date": "2026-12-18",
+    "source": "Lecture 1 PDF pp.30-31",
+    "report": "submission/xh2696_TexasGrid_Report.pdf",
+    "code": "GitHub repository in the Sapphirine organization, given on the report submission form",
+    "video": "https://youtu.be/SYfB73CdJUc (file: submission/xh2696_TexasGrid_Video.mp4)",
+    "slides": "submission/xh2696_TexasGrid_Presentation.pptx and submission/xh2696_TexasGrid_Presentation.pdf, uploaded on the project information form"
+  },
+  "submission_forms": [
+    "Final project information form: project goals, dataset, language/platform and analytics descriptions, and the slides in .pptx and .pdf",
+    "Dataset form: ERCOT NP6-785-ER real-time settlement point prices",
+    "Report submission form: report PDF, YouTube ID SYfB73CdJUc and the Sapphirine GitHub repository"
+  ],
+  "implementation_scope": "2023-2026 public hub/zone core and captured live nodal prices, local Parquet/DuckDB/SQLite/FastAPI; proposal extensions include SCED bulk history and cross-ISO analysis"
+}

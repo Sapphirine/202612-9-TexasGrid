@@ -1,0 +1,318 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={TexasGrid: A Reproducible Big Data Study of ERCOT Price Spikes During Battery Expansion},pdfauthor={Kaiyi Zhu, Xiangpeng Huang, Tianle Liu}}
+\usepackage{microtype}
+
+% Every result number is a macro computed from the archived results by tools/build_report.py,
+% which writes generated/numbers.tex (see generated/MACROS.md) and generated/authors.tex.
+\input{generated/numbers.tex}
+
+\newcommand{\pp}{\,pp}
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareMathOperator{\asinh}{asinh}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{TexasGrid: A Reproducible Big Data Study of ERCOT Price Spikes During Battery Expansion}
+
+\author{\input{generated/authors.tex}}
+
+\maketitle
+
+\begin{abstract}
+Operating battery storage in the Electric Reliability Council of Texas (ERCOT) grew from \BatteryCapacityGWYrTwentyThree~GW to \BatteryCapacityGWYrTwentySix~GW between the September 2023 and September 2026 federal inventories. We measure how real-time price spikes, the energy margin available to storage, and the short-term predictability of spikes changed over this period, using \PriceRows{} ERCOT 15-minute prices and \StudyHours{} July--October hours (2023--2026) aligned with grid balances, inventories and reanalysis temperatures. Within residual-demand, temperature, time-of-day and month cells observed in both years, the share of hours in which the hub price reaches \$500/MWh changed from 2023 to 2026 by \MatchedDiffFiveHundredYrTwentySix{} percentage points (95\% day-bootstrap interval \MatchedDiffLowFiveHundredYrTwentySix{} to \MatchedDiffHighFiveHundredYrTwentySix). Most of the decline had occurred by 2024. A perfect-foresight 1-MW, 2-MWh battery at the hub average earns \ForesightDeclineHubAvgTwoMWhYrTwentySix{} less per day in 2026 than in 2023. A logistic model selected on 2025 ranks the one-hour-ahead risk of \$\ForecastThreshold/MWh spikes in 2026 with average precision \AvgPrecisionLogisticTest{} at an event rate of \TestEventRate, but its Brier-score gain over the 2025 event rate is not distinguishable from zero. Total connectedness of hub and load-zone price changes stays between \TotalConnectednessYrTwentySix{} and \TotalConnectednessYrTwentyThree, near its \ConnectednessCeiling{} ceiling. The system traces each estimate to checksummed source files and combines a Parquet/DuckDB lake, idempotent ingestion of live ERCOT reports, a self-collected archive of \NodeArchiveRows{} node, hub and load-zone prices, and a dashboard with a local, citation-checked assistant. Because market redesign and renewable growth coincided with storage growth, the estimates are descriptive, not causal.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Battery storage, coarsened exact matching, data lake, electricity markets, ERCOT, price spikes, probabilistic forecasting, reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+ERCOT operates the main Texas grid as an energy-only market, in which prices rise steeply when operating reserves are short~\cite{hogan2013electricity}. In the July--October season of 2023 the 15-minute ERCOT hub-average price reached \$\MaxPriceYrTwentyThree/MWh, and in a perfect-foresight benchmark the ten best days of that season produced \ForesightTopTenShareYrTwentyThree{} of a battery's energy margin. The battery fleet has grown quickly: in the September inventories of the U.S. Energy Information Administration (EIA), operating battery nameplate power in ERCOT rose from \BatteryCapacityMWYrTwentyThree~MW in 2023 to \BatteryCapacityMWYrTwentySix~MW in 2026~\cite{eia860m}. Batteries charge when prices are low and discharge when they are high, so a larger fleet should flatten price peaks and compete away the spreads that pay for storage~\cite{sioshansi2009estimating,lamp2022largescale,butters2025soaking}. Solar generation and demand also grew, and on December~5, 2025, ERCOT moved to Real-Time Co-optimization Plus Batteries (RTC+B), which clears energy and ancillary services together in real time~\cite{ercot2025rtcblive}. A simple before-and-after comparison therefore mixes storage growth with these changes.
+
+We ask four questions about the July--October seasons of 2023--2026:
+\begin{itemize}
+\item \textbf{RQ1:} How did the frequency of hub price spikes change within comparable residual-demand, temperature and calendar conditions?
+\item \textbf{RQ2:} How did the energy margin available to a physically constrained battery change on the observed price paths?
+\item \textbf{RQ3:} Can a model trained on earlier seasons warn of spike hours one hour ahead in a later season, and how much does it improve on base rates?
+\item \textbf{RQ4:} How strongly are price changes shared across hubs and load zones, and how far do nodal prices depart from the hub?
+\end{itemize}
+
+Answering them is a big data problem. The inputs are millions of rows in public files whose schemas, time conventions and availability differ (variety). ERCOT's nodal report adds about \NodeRowsPerReport{} rows every 15 minutes but stays on its public list for only about a week (volume and velocity). The second aim of the project is a system that traces every reported number to checksummed source files, ingests live reports idempotently, and lets a reader explore and replay the results. Our contributions are as follows.
+\begin{enumerate}
+\item \emph{Data:} an aligned seasonal panel of \StudyHours{} hours from five public datasets and a new archive of \NodeArchiveRows{} node, hub and load-zone prices (\NodeReports{} consecutive 15-minute reports, \NodeSpanShort).
+\item \emph{Methods:} a conditional tail comparison with common-support weights, day-bootstrap intervals, balance diagnostics and \SensitivityVariants{} cell definitions; \StorageDailyCases{} storage optimizations with exact operating modes; a leakage-controlled forecasting protocol with validation-only selection; and a generalized variance-decomposition network.
+\item \emph{System:} a checksummed Parquet/DuckDB lake, capture and backfill tools for the nodal archive, a transactional stream with replay, and a FastAPI dashboard with \DashboardViews{} views and a local assistant whose answers are checked for citations and numbers. A clean rerun on a second operating system reproduced every research table.
+\end{enumerate}
+
+\section{Related Work}\label{sec:related}
+\emph{Storage and market outcomes.} Dispatching a price-taking unit against historical prices with perfect foresight is the standard upper bound on the arbitrage value of storage~\cite{sioshansi2009estimating}. Equilibrium and empirical studies find that storage lowers wholesale prices with diminishing returns~\cite{butters2025soaking} and narrows intra-day price spreads~\cite{lamp2022largescale}. ERCOT's independent market monitor reports that price spikes were 40\% less frequent in 2025 than in 2024 and attributes the decline during solar ramp periods largely to storage growth, using its own heat-rate-based spike definition~\cite{potomac2026som}.
+
+\emph{Matching and inference.} Coarsened exact matching compares outcomes within strata of coarsened covariates, so that the coarsening bounds the remaining imbalance~\cite{iacus2012cem}; standardized mean differences are the usual balance diagnostic~\cite{austin2009balance}. Serially dependent data are resampled in blocks~\cite{carlstein1986use}.
+
+\emph{Price and spike forecasting.} Reviews of electricity price forecasting stress out-of-sample evaluation against simple benchmarks and strict separation of training and test periods~\cite{weron2014electricity,lago2021forecasting}. Spike occurrence has been forecast directly as a binary event~\cite{christensen2012forecasting}. The area hyperbolic sine stabilizes heavy-tailed prices and accepts negative values~\cite{uniejewski2018variance}. Probability forecasts are judged by strictly proper scores such as the Brier score~\cite{brier1950verification,gneiting2007strictly}, competing forecasts by paired loss differences~\cite{diebold1995comparing}, and rare-event classifiers by precision--recall rather than ROC summaries~\cite{saito2015precision}.
+
+\emph{Connectedness.} Diebold and Yilmaz measure spillovers as shares of forecast-error variance in a vector autoregression (VAR)~\cite{diebold2012better,diebold2014network}, using the generalized decomposition, which does not depend on the ordering of the variables~\cite{pesaran1998generalized}.
+
+\emph{Data systems and grounded generation.} Columnar formats such as Parquet~\cite{zeng2023empirical} and embedded analytical engines such as DuckDB~\cite{raasveldt2019duckdb} let one machine scan millions of rows interactively. Retrieval-augmented generation grounds language-model answers in retrieved documents~\cite{lewis2020retrieval}; we apply it to a small closed corpus with a small open model and add explicit citation and number checks.
+
+\emph{Novelty.} Unlike the monitor's year-over-year counts~\cite{potomac2026som}, we compare price tails within matched demand, weather and calendar cells over four seasons, with day-bootstrap intervals and coarsening checks. We also build an archive of nodal prices, which ERCOT lists publicly for only about a week, and a system that ties every reported number to checksummed inputs.
+
+\section{Data}\label{sec:data}
+\subsection{Sources}
+Table~\ref{tab:sources} lists the sources. ERCOT's annual real-time price workbooks (NP6-785-ER)~\cite{ercot_rtm_hist} contain 15-minute settlement-point prices (SPPs) for \PriceSettlementPoints{} named points in \PriceSeries{} point-type series: five trading hubs, the hub and bus averages, and eight load zones, each priced with load and with energy weighting (types LZ and LZEW). We use full years 2023--2025 and January--October 2026. The study price, called the hub price below, is the ERCOT hub average, \code{HB\_HUBAVG}. EIA-930 balance files~\cite{eia930_about} supply hourly ERCOT demand and solar and wind generation. Each year's September EIA-860M inventory~\cite{eia860m} gives the operating battery units at that time; we archive four separate vintages instead of reconstructing past fleets from a later inventory. Open-Meteo~\cite{openmeteo_hist,zippenfenig2023openmeteo} serves ERA5 reanalysis~\cite{hersbach2020era5} temperatures for Houston, Dallas and Austin. The bulk inputs are \SourceSnapshots{} snapshots totaling \SourceSnapshotsMiB~MiB, each stored with its URL, retrieval time and SHA-256 checksum.
+
+\begin{table}[t]
+\caption{Data sources}\label{tab:sources}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.65cm}@{}}
+\toprule
+Source & Content & Size and use\\
+\midrule
+ERCOT real-time SPPs~\cite{ercot_rtm_hist} & 15-min, \PriceSeries{} hub and zone series, Jan.\ 2023--Oct.\ 2026 & \PriceRows{} rows; outcomes, features, network\\
+EIA-930 balances~\cite{eia930_about} & hourly, Jul.--Dec., all balancing authorities & \EiaInputRows{} rows; residual demand\\
+EIA-860M inventories~\cite{eia860m} & September vintages 2023--2026 & \BatteryUnitsYrTwentyThree--\BatteryUnitsYrTwentySix{} ERCOT batteries; fleet size\\
+Open-Meteo ERA5~\cite{openmeteo_hist,hersbach2020era5} & hourly 2-m temperature, three cities & \SourceSnapshotsOpenMeteo{} files; weather control\\
+EIA Henry Hub spot~\cite{eia_henryhub} & daily gas price & 1 file; completeness check only\\
+ERCOT NP6-905-CD~\cite{ercot_np6905}, captured and backfilled & 15-min, all nodes, hubs and load zones, \NodeSpanShort & \NodeArchiveRows{} rows; nodal dispersion, live view\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Volume, velocity and variety}
+The ERCOT price files are zipped spreadsheets with one sheet per month, the EIA-930 files are wide CSV tables whose generation columns change between years, the inventories are spreadsheets with header offsets, the weather and ERCOT document lists are JSON, and nodal reports are zipped CSV files. ERCOT posts a nodal report about two minutes after each 15-minute interval and keeps it on its public list for about seven days; older reports are available only through its authenticated Public API~\cite{ercot_publicapi}. A report holds \NodeRowsPerReport{} rows on average, so the nodal archive grows by about \NodeRowsPerDayThousand{} thousand rows per day. The report's history since its first run in November 2010~\cite{ercot_np6905} would hold about \NodalHistoryBillionRows{} billion rows at that rate. Columnar storage keeps this manageable: the \NodeArchiveRows{} archive rows occupy \NodeParquetMiB~MiB of Parquet, against \NodeReportZipMiB~MiB for the original zipped reports.
+
+\subsection{Time alignment and quality control}
+All analytical timestamps are UTC interval starts. ERCOT labels prices by hour-ending delivery hours 1--24 with four intervals each, so delivery hour~1, interval~1 starts at local midnight. When daylight saving time ends, a flag marks the repeated hour, and both occurrences keep distinct UTC times. We shift EIA-930 hour-end stamps back one hour. The extract-transform-load (ETL) step would drop invalid timestamps or prices and duplicate keys, but none occurred: the yearly row counts equal the number of days times $96 \times 23$, less one hour for the 2026 spring-forward day.
+
+The seasonal panel aggregates \code{HB\_HUBAVG} to hourly mean and maximum prices from July~1 to October~31: \SeasonDays{} days or \SeasonHours{} hours per year, \StudyHours{} in total. No daylight-saving change falls in this window. Residual demand is demand minus solar and wind generation. Temperature is the equal-weight mean of the three cities, a reproducible but not load-weighted control. The pipeline aborts unless every hour has four price intervals and no demand, residual-demand, temperature or gas value is missing. All checks pass, so nothing is imputed except the unused daily gas price, which is carried forward over weekends and holidays. The EIA-930 battery series is not used: it is missing in 2023 and for \BatteryDispatchMissingYrTwentyFour{} of the \SeasonHours{} hours of 2024, records only discharge in 2025, and is a net value in 2026.
+
+\subsection{Nodal price archive}
+From \NodeFirstDate, we captured ERCOT's NP6-905-CD report~\cite{ercot_np6905}, which prices every resource node, hub and load zone every 15 minutes. Capture ran only while a project computer was on, so we filled the gaps from ERCOT's authenticated Public API: the final archive combines \NodeListedReports{} reports captured from the public list with \NodeBackfilledReports{} retrieved from the API. It holds \NodeReports{} consecutive intervals from \NodeFirstTime{} on \NodeFirstDate, through \NodeLastDate{} (Central Standard Time), with no gap, and \NodeArchiveRows{} rows. Of these, \NodeRowShare{} are prices at \NodeSettlementPoints{} resource nodes, with \NodesPerIntervalMin{} to \NodesPerIntervalMax{} nodes priced per interval; the rest are hubs, load zones and DC ties.
+
+\section{Methods}\label{sec:methods}
+Let $\lambda_{t,q}$ be the \code{HB\_HUBAVG} price in 15-minute interval $q\in\{1,\dots,4\}$ of hour $t$, $\bar\lambda_t$ its hourly mean and $m_t=\max_q\lambda_{t,q}$ its hourly maximum. The spike indicator is $Y^{(k)}_t=\mathbf 1\{m_t\ge k\}$ for thresholds $k\in\{200,500,1000\}$~\$/MWh, with $k=500$ the primary threshold. $L_t$ is residual demand, $T_t$ temperature, $h_t$ the local hour and $M_t$ the month.
+
+\subsection{Conditional tail comparison (RQ1)}
+Each hour is assigned to a cell
+\begin{equation}
+s(t)=\bigl(\ell(L_t),\ \lfloor T_t/5\rfloor,\ \lfloor h_t/3\rfloor,\ M_t\bigr),\label{eq:cell}
+\end{equation}
+where $\ell(\cdot)$ is the residual-demand quintile with breakpoints from the 2023--2025 seasons (2026 hours use the same breakpoints), temperature bins are 5~$^\circ$C wide, and hours fall into eight 3-hour blocks. For a comparison year $y$, the common support $\mathcal C_y$ is the set of cells occupied in both 2023 and $y$. With $n_{a,s}$ hours and frequency $\hat\mu_{a,s}$ of $Y^{(k)}_t=1$ in cell $s$ of year $a$, and weights $w_s=n_{2023,s}/\sum_{s'\in\mathcal C_y}n_{2023,s'}$, the standardized difference is
+\begin{equation}
+\hat\Delta_y=\sum_{s\in\mathcal C_y}w_s\,\bigl(\hat\mu_{y,s}-\hat\mu_{2023,s}\bigr).\label{eq:delta}
+\end{equation}
+$\hat\Delta_y$ compares the two years among hours whose conditions occur in both, standardized to the 2023 mix of conditions. It is the coarsened-exact-matching estimator with 2023 as the target group~\cite{iacus2012cem}. Trimming to $\mathcal C_y$ changes the population, so we report the share of each year's hours that it retains.
+
+Balance is measured by standardized mean differences (SMD) of $L$ and $T$: the cell-weighted mean difference as in (\ref{eq:delta}), divided by the pooled standard deviation over all hours~\cite{austin2009balance}. Uncertainty comes from a two-sample day bootstrap, a block bootstrap with non-overlapping one-day blocks~\cite{carlstein1986use}. In each of $B=\MatchingBootstrapReplicates$ replicates, we resample the \SeasonDays{} local days of each year with replacement, keeping all 24 hours of a day together, then recompute cell means, drop cells left empty, renormalize the fixed weights and evaluate (\ref{eq:delta}). The 95\% intervals are percentile intervals. The comparison is repeated at $k=200$ and 1,000, and for 2026 at $k=500$ with \SensitivityVariants{} cell definitions, including the default: 5 or 10 demand bins, 2.5-, 5- or 10-$^\circ$C temperature bins, and 1-, 3- or 6-hour blocks, each varied alone.
+
+\subsection{Storage benchmark (RQ2)}
+A price-taking battery with power $P=1$~MW, energy capacity $E\in\{2,4\}$~MWh and round-trip efficiency 0.85 (one-way $\eta=\sqrt{0.85}$) is dispatched against the 96 prices $\lambda_\tau$ of each local day:
+\begin{equation}
+\begin{aligned}
+\max_{c,d,e}\ & \textstyle\sum_{\tau=1}^{96}\lambda_\tau\,\delta\,(d_\tau-c_\tau)\\
+\text{s.t.}\ & e_\tau=e_{\tau-1}+\eta\delta c_\tau-\delta d_\tau/\eta,\quad \tau=1,\dots,96,\\
+& 0\le c_\tau,d_\tau\le P,\quad 0\le e_\tau\le E,\quad e_0=e_{96}=0,
+\end{aligned}\label{eq:lp}
+\end{equation}
+where $\delta=0.25$~h, $c_\tau$ and $d_\tau$ are charging and discharging power, and $e_\tau$ is stored energy. The objective is energy revenue net of charging cost and losses. When $\lambda_\tau<0$, the linear program (LP) can profit from charging and discharging at once, because the losses consume energy that the market pays to take. If the HiGHS~\cite{huangfu2018parallelizing} solution of the LP has $\min(c_\tau,d_\tau)>10^{-7}$ in any interval, we re-solve a mixed-integer linear program (MILP) that adds binaries $b_\tau$ with $c_\tau\le Pb_\tau$ and $d_\tau\le P(1-b_\tau)$ (relative gap tolerance $10^{-7}$). Every schedule is checked for energy balance and mode exclusivity, and its margin must be at least that of a feasible fixed-clock policy that charges from \FixedClockChargeStart{} to \FixedClockChargeEnd{} and discharges from \FixedClockDischargeStart{} to \FixedClockDischargeEnd{} local time within the same limits. We solve 2-MWh cases at \code{HB\_HUBAVG}, \code{HB\_HOUSTON} and \code{HB\_WEST} and a 4-MWh case at \code{HB\_HUBAVG}: 4 configurations, \StorageDaysPerYear{} days and 4 years, or \StorageDailyCases{} problems. We exclude capital, fixed operating cost, degradation, ancillary-service revenue, network charges and market impact, so the margin is one energy-only component of storage value.
+
+\subsection{Spike-risk forecasting (RQ3)}
+The target is $Y^{(200)}_t$: whether any \code{HB\_HUBAVG} price in hour $t$ reaches \$200/MWh. This lower threshold gives enough events to fit and evaluate a model. Let $x_t=\asinh(\bar\lambda_t/100)$, which is close to linear near zero, logarithmic for large prices and defined for negative prices~\cite{uniejewski2018variance}. The \ForecastFeatureCount{} features for hour $t$ are $x_{t-2}$, $x_{t-3}$, $x_{t-24}$, $\asinh(m_{t-2}/100)$, the mean and standard deviation of $x_{t-7},\dots,x_{t-2}$, the ramp $x_{t-2}-x_{t-3}$, the sine and cosine of the hour of day and of the day of week, and the month. Hour $t-2$ ends at $t-1$, so the information set ends one hour before the target hour starts, a buffer for publication delay. A unit test confirms that changing any price at or after $t-1$ leaves the features of $t$ unchanged. Demand and weather are excluded because their historical files do not show when each value was first published.
+
+Training uses July--October of 2023 and 2024 (\TrainHours{} hours, \TrainPositives{} positive), validation 2025 (\ValidationHours{} hours, \ValidationPositives{} positive) and testing 2026 (\TestHours{} hours, \TestPositives{} positive). Three candidates were fixed in advance: an $L_2$-regularized logistic regression (inverse regularization strength \LogisticInverseRegularization) on features standardized with training statistics; histogram gradient boosting (\BoostIterations{} iterations, \BoostMaxLeafNodes{} leaves, at least \BoostMinSamplesLeaf{} samples per leaf, $L_2$ penalty \BoostLTwoPenalty, learning rate \BoostLearningRate); and the same boosting on calendar features only, an ablation that shows what the price history adds. The candidate with the lowest validation Brier score is selected, and its alert threshold maximizes validation $F_1$. The test season is used once. We report the Brier score in its binary form, the mean of $(p_t-Y^{(200)}_t)^2$ for forecast probability $p_t$~\cite{brier1950verification}, average precision (AP), the area under the ROC curve (AUC), and precision and recall at the threshold. The baselines fixed in advance are constant forecasts equal to the training-period and 2025 event frequencies; for each we bootstrap the daily mean of the paired loss difference~\cite{diebold1995comparing} ($B=\,$\BrierBootstrapReplicates{} replicates of the \ForecastTestDays{} test days). We also score, post hoc, a persistence rule that raises an alert when hour $t-2$ had a spike.
+
+\subsection{Directed connectedness (RQ4)}
+For the \ConnectednessNodes{} hubs, averages and load zones, let $z_{i,t}=\asinh(\bar\lambda_{i,t}/100)-\asinh(\bar\lambda_{i,t-1}/100)$ for the hourly mean price $\bar\lambda_{i,t}$ of series $i$. We model the hourly series $z_t\in\mathbb R^{15}$ of each season (\ConnectednessHours{} differences) as a VAR(2) with intercept, fitted by least squares~\cite{lutkepohl2005new}. With moving-average matrices $\Psi_h$ and innovation covariance $\Sigma$, the generalized forecast-error variance decomposition (FEVD) share of series $i$ due to shocks in series $j$ at horizon $H=24$~h is~\cite{pesaran1998generalized,diebold2012better}
+\begin{equation}
+\theta_{ij}=\frac{\sigma_{jj}^{-1}\sum_{h=0}^{H-1}\bigl(e_i^\top\Psi_h\Sigma e_j\bigr)^2}{\sum_{h=0}^{H-1}e_i^\top\Psi_h\Sigma\Psi_h^\top e_i},\qquad \tilde\theta_{ij}=\frac{\theta_{ij}}{\sum_{j'}\theta_{ij'}},\label{eq:gfevd}
+\end{equation}
+where $e_i$ is the $i$th unit vector and $\sigma_{jj}=\Sigma_{jj}$ the error variance of series $j$. Total connectedness is $C=\frac{100}{N}\sum_{i\neq j}\tilde\theta_{ij}$ with $N=15$, and the directed edge $j\to i$ has weight $100\,\tilde\theta_{ij}$. Each fitted VAR is checked for stability. If all innovations were perfectly correlated, every row would be uniform and $C=100(N-1)/N=\ConnectednessCeiling$; we compare results with this ceiling.
+
+\subsection{Nodal dispersion (RQ4)}
+For interval $\tau$ of the nodal archive, let $\lambda^{\mathrm{hub}}_\tau$ be the \code{HB\_HUBAVG} price and $\lambda_{n,\tau}$ the price at node $n$. We summarize the gap $G_\tau=\max_n\lambda_{n,\tau}-\lambda^{\mathrm{hub}}_\tau$ and the number of nodes priced at \$100/MWh or more. These statistics describe November--December 2026, outside the seasonal window, and do not enter RQ1--RQ3.
+
+\section{Experiments}\label{sec:experiments}
+\subsection{Setup}
+The pipeline runs in Python~3.11 with pinned versions of pandas~\cite{mckinney2010data}, scikit-learn~\cite{pedregosa2011scikit}, SciPy~\cite{virtanen2020scipy}, statsmodels~\cite{seabold2010statsmodels} and DuckDB~\cite{raasveldt2019duckdb}. The pipeline outputs reported here were produced on \BenchmarkMachine. All random procedures use seed \ForecastSeed. A full run, from checksum verification to figures, takes \LinuxRerunSeconds~s on a \ApiLinuxCpus-CPU Linux cloud container.
+
+\subsection{Price tails (RQ1)}
+Fig.~\ref{fig:tails} shows the raw seasonal frequencies. At \$500/MWh the share of spike hours fell from \RawSpikeRateFiveHundredYrTwentyThree{} (\SpikeHoursFiveHundredYrTwentyThree{} hours) in 2023 to \RawSpikeRateFiveHundredYrTwentyFour{} (\SpikeHoursFiveHundredYrTwentyFour) in 2024 and \RawSpikeRateFiveHundredYrTwentyFive{} (\SpikeHoursFiveHundredYrTwentyFive) in 2025, and was \RawSpikeRateFiveHundredYrTwentySix{} (\SpikeHoursFiveHundredYrTwentySix) in 2026, while September battery capacity rose \BatteryCapacityGrowth-fold. At \$200 the count fell from \SpikeHoursTwoHundredYrTwentyThree{} hours in 2023 to \SpikeHoursTwoHundredYrTwentyFive{} in 2025 but rose to \SpikeHoursTwoHundredYrTwentySix{} in 2026. Average conditions changed less than the tails: mean residual demand was \MeanNetLoadGWYrTwentyThree~GW in 2023 and \MeanNetLoadGWYrTwentySix~GW in 2026 and mean temperature \MeanTemperatureYrTwentyThree{} and \MeanTemperatureYrTwentySix~$^\circ$C, while mean demand rose from \MeanDemandGWYrTwentyThree{} to \MeanDemandGWYrTwentySix~GW and mean solar output from \MeanSolarGWYrTwentyThree{} to \MeanSolarGWYrTwentySix~GW. Residual demand absorbs the solar growth, so it is the natural conditioning variable.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/tail_frequency.pdf}
+\caption{Share of July--October hours with a 15-minute \code{HB\_HUBAVG} price at or above \$200, \$500 and \$1,000/MWh (top, log scale; the open marker is a season with no such hour), and operating battery capacity in the September EIA-860M inventory (bottom).}\label{fig:tails}
+\end{figure}
+
+Table~\ref{tab:matched} reports the standardized comparisons. All nine differences are negative, and every 95\% interval excludes zero. For 2026 at \$500, $\hat\Delta=\,$\MatchedDiffFiveHundredYrTwentySix\pp{} (\MatchedDiffLowFiveHundredYrTwentySix{} to \MatchedDiffHighFiveHundredYrTwentySix) on a common support that retains \MatchedRefCoverageYrTwentySix{} of 2023 hours and \MatchedCompCoverageYrTwentySix{} of 2026 hours. Stratification reduces imbalance: in 2026 the SMD of residual demand moves from \RawSMDNetLoadYrTwentySix{} to \MatchedNetLoadSMDYrTwentySix{} and that of temperature from \RawSMDTemperatureYrTwentySix{} to \MatchedTemperatureSMDYrTwentySix, but in 2024 and 2025 the matched SMDs lie between \MatchedTemperatureSMDYrTwentyFive{} and \MatchedNetLoadSMDYrTwentyFive, mostly beyond the usual threshold of 0.1 in absolute value~\cite{austin2009balance}. All matched SMDs are negative: within cells the later seasons were slightly cooler and had lower residual demand, which favors fewer spikes, so $\hat\Delta$ may overstate the declines. The \SensitivityVariants{} cell definitions give point estimates from \SensitivityDiffMax{} to \SensitivityDiffMin\pp, with 2026 coverage between \SensitivityCompCoverageMin{} and \SensitivityCompCoverageMax. The ten-bin demand grid gives the smallest decline because its common support drops \TenBinDroppedHours{} hours of 2023, including \TenBinDroppedSpikeHours{} of the \SpikeHoursFiveHundredYrTwentyThree{} spike hours, all at \TenBinDroppedSpikeMinTempC~$^\circ$C or hotter and in the top tenth of residual demand. On the remaining hours the default cells give \TenBinTrimDefaultDiff\pp, so the gap comes from which hours are compared, not from finer conditioning.
+
+Each row of Table~\ref{tab:matched} has its own common support and 2023 rate, so the rows for 2024--2026 do not form a time series. On the \AllSeasonCells{} cells present in all four seasons, which hold \AllSeasonRefCoverage{} of 2023 hours, the \$500 differences are \AllSeasonDiffFiveHundredYrTwentyFour, \AllSeasonDiffFiveHundredYrTwentyFive{} and \AllSeasonDiffFiveHundredYrTwentySix\pp{} for 2024, 2025 and 2026 (point estimates). Most of the decline was already present in 2024, before RTC+B, and it did not deepen after 2025; at \$200 it continued (\AllSeasonDiffTwoHundredYrTwentyFour, \AllSeasonDiffTwoHundredYrTwentyFive{} and \AllSeasonDiffTwoHundredYrTwentySix\pp), although the raw count rose in 2026.
+
+\begin{table}[t]
+\caption{Spike frequency standardized to 2023 on common support}\label{tab:matched}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}rrrrrc@{}}
+\toprule
+Threshold & Year & Rate 2023 & Rate later & $\hat\Delta$ (pp) & 95\% interval (pp)\\
+\midrule
+\$200 & 2024 & \MatchedRefRateTwoHundredYrTwentyFour & \MatchedCompRateTwoHundredYrTwentyFour & \MatchedDiffTwoHundredYrTwentyFour & [\MatchedDiffLowTwoHundredYrTwentyFour, \MatchedDiffHighTwoHundredYrTwentyFour]\\
+ & 2025 & \MatchedRefRateTwoHundredYrTwentyFive & \MatchedCompRateTwoHundredYrTwentyFive & \MatchedDiffTwoHundredYrTwentyFive & [\MatchedDiffLowTwoHundredYrTwentyFive, \MatchedDiffHighTwoHundredYrTwentyFive]\\
+ & 2026 & \MatchedRefRateTwoHundredYrTwentySix & \MatchedCompRateTwoHundredYrTwentySix & \MatchedDiffTwoHundredYrTwentySix & [\MatchedDiffLowTwoHundredYrTwentySix, \MatchedDiffHighTwoHundredYrTwentySix]\\
+\$500 & 2024 & \MatchedRefRateFiveHundredYrTwentyFour & \MatchedCompRateFiveHundredYrTwentyFour & \MatchedDiffFiveHundredYrTwentyFour & [\MatchedDiffLowFiveHundredYrTwentyFour, \MatchedDiffHighFiveHundredYrTwentyFour]\\
+ & 2025 & \MatchedRefRateFiveHundredYrTwentyFive & \MatchedCompRateFiveHundredYrTwentyFive & \MatchedDiffFiveHundredYrTwentyFive & [\MatchedDiffLowFiveHundredYrTwentyFive, \MatchedDiffHighFiveHundredYrTwentyFive]\\
+ & 2026 & \MatchedRefRateFiveHundredYrTwentySix & \MatchedCompRateFiveHundredYrTwentySix & \MatchedDiffFiveHundredYrTwentySix & [\MatchedDiffLowFiveHundredYrTwentySix, \MatchedDiffHighFiveHundredYrTwentySix]\\
+\$1,000 & 2024 & \MatchedRefRateThousandYrTwentyFour & \MatchedCompRateThousandYrTwentyFour & \MatchedDiffThousandYrTwentyFour & [\MatchedDiffLowThousandYrTwentyFour, \MatchedDiffHighThousandYrTwentyFour]\\
+ & 2025 & \MatchedRefRateThousandYrTwentyFive & \MatchedCompRateThousandYrTwentyFive & \MatchedDiffThousandYrTwentyFive & [\MatchedDiffLowThousandYrTwentyFive, \MatchedDiffHighThousandYrTwentyFive]\\
+ & 2026 & \MatchedRefRateThousandYrTwentySix & \MatchedCompRateThousandYrTwentySix & \MatchedDiffThousandYrTwentySix & [\MatchedDiffLowThousandYrTwentySix, \MatchedDiffHighThousandYrTwentySix]\\
+\midrule
+ & & \multicolumn{2}{c}{Coverage} & \multicolumn{2}{c}{SMD after (before)}\\
+ & Year & 2023 & Later & Res.\ demand & Temperature\\
+\midrule
+ & 2024 & \MatchedRefCoverageYrTwentyFour & \MatchedCompCoverageYrTwentyFour & \MatchedNetLoadSMDYrTwentyFour{} (\RawSMDNetLoadYrTwentyFour) & \MatchedTemperatureSMDYrTwentyFour{} (\RawSMDTemperatureYrTwentyFour)\\
+ & 2025 & \MatchedRefCoverageYrTwentyFive & \MatchedCompCoverageYrTwentyFive & \MatchedNetLoadSMDYrTwentyFive{} (\RawSMDNetLoadYrTwentyFive) & \MatchedTemperatureSMDYrTwentyFive{} (\RawSMDTemperatureYrTwentyFive)\\
+ & 2026 & \MatchedRefCoverageYrTwentySix & \MatchedCompCoverageYrTwentySix & \MatchedNetLoadSMDYrTwentySix{} (\RawSMDNetLoadYrTwentySix) & \MatchedTemperatureSMDYrTwentySix{} (\RawSMDTemperatureYrTwentySix)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two caveats qualify these numbers. First, 2023 is an extreme reference. It contains \SpikeHoursFiveHundredYrTwentyThree{} of the \SpikeFiveHundredAllSeasons{} \$500 spike hours of all four seasons, \SpikeFiveHundredAugYrTwentyThree{} of them in August, on \SpikeFiveHundredDaysYrTwentyThree{} distinct days. Every later season is compared with it, so the estimates largely measure how unusual 2023 was. Second, the bootstrap treats days as independent. Spikes cluster in multi-day heat waves, so the intervals may be too narrow, and \MatchingBootstrapReplicates{} replicates leave some Monte Carlo error in the tail quantiles. The nine intervals also share the same resampled days, so they are dependent.
+
+\subsection{Storage margins (RQ2)}
+Table~\ref{tab:storage} and Fig.~\ref{fig:storage} summarize the \StorageDailyCases{} solved problems. Under perfect foresight, the 2-MWh margin at \code{HB\_HUBAVG} fell from \$\ForesightRoundedHubAvgTwoMWhYrTwentyThree{} per MW-day in 2023 to \$\ForesightRoundedHubAvgTwoMWhYrTwentySix{} in 2026, a decline of \ForesightDeclineHubAvgTwoMWhYrTwentySix{} (\ForesightDeclineHubAvgTwoMWhYrTwentyFour{} by 2024); the fixed-clock policy and the Houston and West hubs declined by similar shares. The 2023 mean is driven by a few scarcity days. In 2023 the ten best days produced \ForesightTopTenShareYrTwentyThree{} of the seasonal margin and the best day earned \$\ForesightBestDayYrTwentyThree. By 2026 the median day fell \ForesightMedianDecline, from \$\ForesightMedianYrTwentyThree{} to \$\ForesightMedianYrTwentySix. A 4-MWh battery earned \DurationUpliftForesightYrTwentyThree{} more than a 2-MWh battery in 2023 but \DurationUpliftForesightYrTwentySix{} more in 2026, consistent with value shifting from a few extreme intervals toward daily spreads that reward longer discharge. Of the \StorageDailyCases{} problems, \StorageMilpDays{} required the MILP, all on days with a negative price, and the largest reported optimality gap is \StorageMaxMipGap.
+
+\begin{table}[t]
+\caption{Mean daily storage margin (\$/MW-day; perfect foresight except the 2-MWh fixed clock) and decline from 2023 to 2026}\label{tab:storage}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\code{HB\_HUBAVG}} & Houston & West\\
+\cmidrule(lr){2-4}
+Year & 2 MWh & Fixed clock & 4 MWh & 2 MWh & 2 MWh\\
+\midrule
+2023 & \ForesightRoundedHubAvgTwoMWhYrTwentyThree & \FixedClockRoundedHubAvgTwoMWhYrTwentyThree & \ForesightRoundedHubAvgFourMWhYrTwentyThree & \ForesightRoundedHoustonTwoMWhYrTwentyThree & \ForesightRoundedWestTwoMWhYrTwentyThree\\
+2024 & \ForesightRoundedHubAvgTwoMWhYrTwentyFour & \FixedClockRoundedHubAvgTwoMWhYrTwentyFour & \ForesightRoundedHubAvgFourMWhYrTwentyFour & \ForesightRoundedHoustonTwoMWhYrTwentyFour & \ForesightRoundedWestTwoMWhYrTwentyFour\\
+2025 & \ForesightRoundedHubAvgTwoMWhYrTwentyFive & \FixedClockRoundedHubAvgTwoMWhYrTwentyFive & \ForesightRoundedHubAvgFourMWhYrTwentyFive & \ForesightRoundedHoustonTwoMWhYrTwentyFive & \ForesightRoundedWestTwoMWhYrTwentyFive\\
+2026 & \ForesightRoundedHubAvgTwoMWhYrTwentySix & \FixedClockRoundedHubAvgTwoMWhYrTwentySix & \ForesightRoundedHubAvgFourMWhYrTwentySix & \ForesightRoundedHoustonTwoMWhYrTwentySix & \ForesightRoundedWestTwoMWhYrTwentySix\\
+\midrule
+Decline & \ForesightDeclineHubAvgTwoMWhYrTwentySix & \FixedClockDeclineHubAvgTwoMWhYrTwentySix & \ForesightDeclineHubAvgFourMWhYrTwentySix & \ForesightDeclineHoustonTwoMWhYrTwentySix & \ForesightDeclineWestTwoMWhYrTwentySix\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/storage_margins.pdf}
+\caption{Daily \code{HB\_HUBAVG} margins of a 1-MW, 2-MWh battery under perfect foresight and the fixed-clock policy (symmetric-log scale). Boxes span the quartiles, whiskers the 5th to 95th percentiles; dots are days beyond them and diamonds are means.}\label{fig:storage}
+\end{figure}
+
+Perfect foresight is an upper bound and the fixed clock a naive feasible policy; neither is a forecast-driven strategy. Without a degradation cost, the optimal 2-MWh \code{HB\_HUBAVG} schedule delivers \StorageCyclesMin--\StorageCyclesMax{} times its energy capacity to the grid per day on average, which overstates absolute margins. A price-taking unit also ignores the price impact of a fleet of \BatteryCapacityGWYrTwentySix~GW.
+
+\subsection{Spike-risk forecasts (RQ3)}
+The logistic model had the lowest validation Brier score (\BrierLogisticValidation, against \BrierBoostedValidation{} for boosting, \BrierCalendarOnlyValidation{} for the calendar ablation and \BrierTrainFrequencyValidation{} for the constant 2023--2024 frequency) and was selected; its validation-$F_1$ threshold is \SelectedAlertThreshold. Table~\ref{tab:forecast} reports the single test evaluation. The logistic model reaches AP \AvgPrecisionLogisticTest, \AvgPrecisionLiftLogisticTest{} times the 2026 event rate of \TestEventRate, and ROC AUC \RocAucLogisticTest. Boosting ranks slightly better by AUC (\RocAucBoostedTest) but has lower AP and a worse Brier score. The calendar ablation reaches AP \AvgPrecisionCalendarOnlyTest, so recent prices carry most of the signal. At its threshold the model raises \SelectedTestAlerts{} alerts, \SelectedTestTruePositives{} correct and \SelectedTestFalsePositives{} false, and misses \SelectedTestMisses{} of the \TestPositives{} spike hours. The persistence rule raises \PersistAlerts{} alerts, \PersistTruePositives{} of them correct, so its $F_1$ (\PersistFOne) is close to the model's (\ModelFOne), although as a probability forecast it ranks hours much worse (AP \PersistAP).
+
+\begin{table}[t]
+\caption{Held-out 2026 evaluation of the \$\ForecastThreshold/MWh spike forecasts (\TestPositives{} events; alerts at the validation-$F_1$ threshold)}\label{tab:forecast}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Forecast & Brier & AP & AUC & Prec. & Rec. & Alerts\\
+\midrule
+Logistic, price + calendar & \BrierLogisticTest & \AvgPrecisionLogisticTest & \RocAucLogisticTest & \PrecisionLogisticTest & \RecallLogisticTest & \AlertsLogisticTest\\
+Boosted, price + calendar & \BrierBoostedTest & \AvgPrecisionBoostedTest & \RocAucBoostedTest & \PrecisionBoostedTest & \RecallBoostedTest & \AlertsBoostedTest\\
+Boosted, calendar only & \BrierCalendarOnlyTest & \AvgPrecisionCalendarOnlyTest & \RocAucCalendarOnlyTest & \PrecisionCalendarOnlyTest & \RecallCalendarOnlyTest & \AlertsCalendarOnlyTest\\
+Persistence ($t-2$) & \PersistBrier & \PersistAP & \PersistAUC & \PersistPrecision & \PersistRecall & \PersistAlerts\\
+2023--2024 frequency & \BrierTrainFrequencyTest & -- & -- & -- & -- & --\\
+2025 frequency & \BrierRecentFrequencyTest & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/forecast.pdf}
+\caption{Held-out 2026 precision--recall curves (a; the dotted line is the event frequency) and reliability of the selected logistic model in ten equal-count bins with 95\% Wilson intervals (b).}\label{fig:forecast}
+\end{figure}
+
+The model over-predicts (Fig.~\ref{fig:forecast}): its mean forecast is \CalibMeanPredicted{} against an observed rate of \TestEventRate, consistent with training on 2023--2024, when \TrainEventRate{} of hours were spikes, without recalibration. The Brier-score difference, model minus constant forecast, is \BrierDeltaTrain{} (95\% interval \BrierDeltaTrainLow{} to \BrierDeltaTrainHigh) against the 2023--2024 frequency and \BrierDeltaRecent{} (\BrierDeltaRecentLow{} to \BrierDeltaRecentHigh) against the 2025 frequency; \BootstrapShareAboveZero{} of bootstrap replicates favor the 2025 frequency. The evidence for skill is mixed. The model ranks hours well, but \TestPositives{} events on \ForecastPositiveDays{} days of one test season are too few to show that it beats the most recent base rate.
+
+\subsection{Connectedness and nodal dispersion (RQ4)}
+All four VARs are stable. Total connectedness falls from \TotalConnectednessYrTwentyThree{} in 2023 to \TotalConnectednessYrTwentyFour, \TotalConnectednessYrTwentyFive{} and \TotalConnectednessYrTwentySix{} (Fig.~\ref{fig:network}). These values lie close to the \ConnectednessCeiling{} ceiling for perfectly correlated shocks; the median correlation between residuals of different series is \ResidualCorrMedianYrTwentyThree{} in 2023 and \ResidualCorrMedianYrTwentySix{} in 2026. The network mostly reflects system-wide shocks, reinforced by averages (\code{HB\_HUBAVG}, \code{HB\_BUSAVG}) that contain other series. The decline of \ConnectednessDecline{} points has no interval and is descriptive. Edges are predictive relations, not physical power flows.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/connectedness.pdf}
+\caption{Generalized forecast-error variance shares $100\,\tilde\theta_{ij}$ in 2026. Row $i$ receives from column $j$; the diagonal is the own share. H: hub or average, Z: load zone. Own shares range from \OwnShareMinYrTwentySix{} to \OwnShareMaxYrTwentySix. The 2023 matrix is nearly uniform: own shares lie between \OwnShareMinYrTwentyThree{} and \OwnShareMaxYrTwentyThree{} and cross shares between \CrossShareMinYrTwentyThree{} and \CrossShareMaxYrTwentyThree.}\label{fig:network}
+\end{figure}
+
+The nodal archive shows dispersion that the hub price hides (Fig.~\ref{fig:nodes}). Over \NodeSpanShort, the hub price ranged from \NodeHubMin{} to \NodeHubMax~\$/MWh, yet in \SpreadHundredShare{} of intervals at least one node was \$100 or more above the hub. The median gap $G_\tau$ was \$\SpreadMedian, its 90th percentile \$\SpreadPNinety{} and its 99th percentile \$\SpreadPNinetyNine. The largest gap, \$\LargestGapGap, occurred at \LargestGapTime{} on \LargestGapDate: four nodes were priced at \$\LargestGapNodeMax{} while the hub was at \$\LargestGapHub, and only those \LargestGapNodesAtHundred{} of \LargestGapNodePoints{} nodes reached \$100, a local extreme consistent with transmission congestion. By contrast, at \MostNodesTime{} on \MostNodesDate, \MostNodesNodesAtHundred{} of \MostNodesNodePoints{} nodes were at \$100 or more and the hub was at \$\MostNodesHub, a system-wide event. Hub-based tail statistics, including RQ1, thus likely describe system scarcity rather than the local extremes that a particular battery may face.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/node_archive.pdf}
+\caption{Self-collected nodal archive, \NodeSpanShort{} (Central time): hub-average price and the highest nodal price in each 15-minute interval (a, symmetric-log scale), and the cumulative distribution of the gap between them (b).}\label{fig:nodes}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\input{figures/architecture.tex}
+\caption{TexasGrid architecture. The batch path (top) turns checksummed public snapshots into a Parquet lake and research results; the serving path (middle) exposes results, live state and the evidence assistant through a FastAPI service and a browser dashboard; the live path (bottom) archives ERCOT nodal reports, stores polled prices transactionally and exports the nodal archive. The dashed arrow is a refresh request that polls the four latest reports.}\label{fig:arch}
+\end{figure*}
+
+\subsection{Evidence assistant}
+On \EvidenceQuestions{} hand-written questions, the assistant's term frequency--inverse document frequency (TF-IDF) retrieval (Section~\ref{sec:serving}) ranked the expected chunk first for all \EvidenceAnswerable{} answerable questions; random retrieval over \EvidenceChunks{} chunks would give \EvidenceRandomTopOne{} top-1 and \EvidenceRandomTopK{} top-\EvidenceRetrievedChunks{} recall. The assistant abstained on all \EvidenceUnanswerable{} out-of-scope questions. The abstentions came from a keyword and year filter written with these questions in view, not from the retrieval score, so they do not show general out-of-scope detection. Of \EvidenceLlmCases{} generated answers, \EvidenceAcceptedGenerations{} passed the citation and number checks and \EvidenceGuardedExtracts{} were replaced by cited extracts because they lacked citations; the median latency was \EvidenceMedianLlmSeconds~s. The checks catch missing citations and unsupported numbers, not unfaithful summaries: one accepted answer omitted the residual-demand quintile from the matching description.
+
+\subsection{Reproducibility}
+Rerunning the whole pipeline from the archived snapshots in a fresh Linux environment reproduced all \LinuxRerunIdenticalTables{} numerical result tables, including the \TestHours{} test predictions, to a relative tolerance of $10^{-9}$; the fitted model has the same features and parameters to within \LinuxRerunMaxParameterDiff. Otherwise only timings, machine descriptions, figure font rendering and the integer type of the stored test labels differ. Setup scripts for Windows and for macOS and Linux install the pinned packages, one command reruns the study, and a headless-Chromium test drives every dashboard view. All \UnitTests{} unit tests pass. They cover the daylight-saving mapping, the forecast information cutoff, negative-price storage modes, idempotent ingestion and the nodal archive's export, rebuild, locking and capture.
+
+\section{System Overview}\label{sec:system}
+Fig.~\ref{fig:arch} shows the three paths of the system: batch research, live ingestion and serving. All paths run on one computer and share one project folder.
+
+
+\subsection{Design and scale}
+The study's volume fits on one machine, so the system uses an embedded columnar stack (Parquet files queried by DuckDB) and an embedded transactional store (SQLite) instead of a cluster. The whole study can be rerun on a laptop. The stored layers are compact: \SourceSnapshots{} bulk snapshots (\SourceSnapshotsMiB~MiB) become a \PriceParquetMiB-MiB price lake with one zstd-compressed Parquet file per year and a \PanelParquetMiB-MiB seasonal panel, and the SQLite store holds \StreamRows{} rows in \StreamMiB~MiB. Even the nodal report's full history (Section~\ref{sec:data}) would occupy about \NodalHistoryGiB~GiB at the archive's \NodeBytesPerRow{} bytes per row. The partitioned files and SQL would move with little change to a distributed engine if the scope grew.
+
+\subsection{Batch research path}
+The downloader fetches each source with up to three attempts and increasing back-off, writes to a temporary file that is renamed atomically, and records the URL, retrieval time, HTTP status, size and SHA-256 checksum in a manifest. A cached file is reused only if its checksum and URL both match. Before any analysis, the pipeline verifies all \SourceSnapshots{} checksums. The ETL parses the ERCOT and inventory workbooks with Calamine, applies the timing rules of Section~\ref{sec:data}, and writes the yearly Parquet files; a file is rebuilt only when its source checksum or the ETL version changes. DuckDB aggregates the lake with SQL (hub hours for the panel, hub and zone hours for the network) without loading it into pandas. Join cardinalities are validated, and coverage assertions stop the pipeline on any missing hour or join.
+
+On a grouped aggregation of the \PriceRows{} rows (count, mean and maximum per series, read from Parquet), DuckDB took a median of \QueryMedianDuckDB~s and pandas \QueryMedianPandas~s over \QueryRuns{} runs on \BenchmarkMachineShort{} (\QuerySpeedup$\times$; \LinuxQuerySpeedup$\times$ on the Linux rerun). The query is small and cache-sensitive, and DuckDB used four threads while the pandas group-by is single-threaded, so the comparison shows headroom rather than a general speed-up. The \StorageDailyCases{} storage problems take \StorageSolveSeconds~s in total on \BenchmarkMachineShort.
+
+\subsection{Live ingestion and replay}
+The poller lists ERCOT report type \MisReportType{} (NP6-905-CD) no more than once a minute when run continuously, downloads each new report once, checks every member of the zip file, and stores it under its document ID. Parsed rows are written to SQLite~\cite{gaffney2022sqlite} in write-ahead-logging mode, in one transaction with a receipt that records the document ID, row count and checksum. The primary key (mode, timestamp, settlement point, type) makes ingestion idempotent: an identical retry changes no price row, and a revised price updates the row and its provenance. A replay mode loads any study day from the lake through the same code path and asserts that a second ingestion changes no price row. The live view marks data older than \LiveStaleMinutes{} minutes as stale and shows a forecast only for July--October target hours, the season the model was validated on; at other times it points to the held-out 2026 replay. The SQLite path was exercised on \StreamLiveReports{} consecutive polled reports and \StreamReplayDays{} replayed day; the longer capture that built the nodal archive writes raw reports and Parquet partitions, not SQLite rows.
+
+\subsection{Nodal archive capture and backfill}
+After each poll, an export step adds new reports to daily Parquet partitions keyed by Central date and updates a manifest of report IDs, rows and days. An operating-system file lock serializes exports, so two capture processes cannot interleave writes, and a process that stops mid-export releases its lock. Unreadable reports are listed in the manifest and retried rather than deleted, and a lost day file is rebuilt from the raw reports. A separate backfill tool takes the known gaps (or a given range), skips intervals already saved and requests the rest from the authenticated Public API, pacing calls and retrying refusals. It checks every zip file and records each download in a ledger, so a rerun fetches only what is still missing and no report is downloaded more than twice. It recovered \NodeBackfilledReports{} reports, and it reads ERCOT credentials from a prompt or environment variables without writing them to disk.
+
+\subsection{Serving layer}\label{sec:serving}
+A FastAPI service exposes \ApiEndpoints{} endpoints for the study results, live state, replay, the nodal archive, question answering and health. On the Linux machine on \ApiLinuxDate, with the complete archive, \ApiConcurrency{} concurrent local clients sent \ApiLinuxRuns{} runs of 40 requests to four read endpoints (\ApiLinuxRequests{} requests, no errors). The median response time was \ApiLinuxMedianMs~ms and the 95th percentile \ApiLinuxPNinetyFiveMs~ms. The tail comes from \code{/api/live}, which reads the archive's hub series and loads the forecast model on every call (median \ApiLinuxLiveConcurrentMs~ms under concurrency, against at most \ApiLinuxOtherMaxConcurrentMs~ms for the other endpoints). The first \code{/api/nodes} call builds the archive overview in \ApiLinuxNodesFirstSeconds~s and caches it; later calls take \ApiLinuxNodesWarmMs~ms. The browser dashboard, written in plain JavaScript and SVG, has the \DashboardViews{} views of Fig.~\ref{fig:arch}. \emph{Event replay} plays back a study day with the model's alerts on 2026 test days and an idempotency check, and \emph{Node prices} plots the highest node against the hub and, for any selected interval, the distribution of node prices around the hub.
+
+The assistant uses word and bigram TF-IDF~\cite{sparckjones1972statistical} to retrieve \EvidenceRetrievedChunks{} of \EvidenceChunks{} evidence chunks built from the result tables and ERCOT's notice of the RTC+B go-live plan. A locally served Qwen2.5-1.5B-Instruct model~\cite{yang2024qwen25} (4-bit, llama.cpp~\cite{llamacpp}, \LlmThreads{} CPU threads, temperature~0) is asked for a cited answer. The answer is accepted only if its citations come from the retrieved chunks and every number in it appears there; otherwise the top cited extract is returned. The assistant abstains if a question names a year outside 2023--2026 or matches a short keyword list, if the top TF-IDF score is below \EvidenceAbstainScore, or if the model reports insufficient evidence; the extract path works without the model.
+
+\section{Conclusion}\label{sec:conclusion}
+Real-time hub price spikes became far rarer after 2023, even within comparable demand, weather and calendar cells. Most of the change happened by 2024, before RTC+B. With perfect foresight at hub-average prices, a 1-MW, 2-MWh battery earned \ForesightDeclineHubAvgTwoMWhYrTwentySix{} less energy margin in 2026 than in 2023 on average and \ForesightMedianDecline{} less on the median day. A simple model ranks the risk of \$\ForecastThreshold/MWh spikes well in 2026, but with \TestPositives{} events its advantage over the most recent base rate is not established. The nodal archive (\NodeSpanShort) shows that hub prices hid frequent local extremes.
+
+The study is observational. Storage growth coincided with solar and demand growth, market redesign, and changes in outages and fuel costs, which are controlled only through residual demand and temperature. The 2023 reference season was extreme. Coarse cells leave residual imbalance, and residual demand may itself respond to storage through lower curtailment. The inventory vintages are preliminary. Historical prices are final settlements that may differ from first-published values. The storage benchmark omits degradation, price impact and ancillary services, a large but shrinking share of battery revenue in ERCOT~\cite{potomac2026som}. Connectedness is near saturation. Future work should add reserve, outage and gas controls, monthly fleet vintages, battery locations matched to nodal prices, more test seasons, and other markets as comparison groups.
+
+\section{Contributions}\label{sec:contributions}
+\emph{Kaiyi Zhu} led data engineering: the ERCOT, EIA and weather source snapshots, the continuous capture of 15-minute node-level reports, and the node price archive (\NodeArchiveRows{} rows). \emph{Xiangpeng Huang} led the analysis: the matched comparisons for 2024--2026 with day-bootstrap intervals, the storage dispatch study, the forecasting experiments and the final result tables. \emph{Tianle Liu} led the system and demonstration: the dashboard, including the Node prices view, the DuckDB and pandas query benchmark, the live demonstration on December 11, and the final submission materials. Kaiyi Zhu, Xiangpeng Huang and Tianle Liu recorded the narration of video segments \mbox{1--4}, \mbox{5--7} and \mbox{8--10}. \emph{Use of AI tools.} OpenAI Codex and Anthropic Claude Code assisted with writing code, running analyses and drafting this paper. Every result number in it is a macro that \code{tools/build\_report.py} computes from the archived results. The authors are responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
